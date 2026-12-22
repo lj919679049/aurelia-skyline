@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>实机图集 · 弦月湾</title>
+<meta name="theme-color" content="#08131d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e253a'/%3E%3Ccircle fill='none' stroke='white' stroke-width='3' cx='32' cy='32' r='22'/%3E%3Cpath fill='%23ffae54' d='M32 10 49 48 32 38 15 48Z'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--gold:#ffc748;--fg:#edf7ff;--dim:#a8baca;--gap:clamp(14px,2.65vw,54px)}
@@ -34,7 +36,7 @@ nav button:hover{color:var(--gold);border-color:currentColor}
 ol{list-style:none;display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px;margin:0;scrollbar-color:#516574 #0e1c29;scrollbar-width:thin;scroll-snap-type:x proximity}
 li{flex-shrink:0;scroll-snap-align:center}
 li button{display:block;position:relative;opacity:.58}
-li img{display:block;height:clamp(50px,8.2vh,101px);aspect-ratio:16/9;object-fit:cover}
+li i{display:block;height:clamp(50px,8.2vh,101px);aspect-ratio:16/9;background-image:url("contact.jpg");background-size:800% 500%;background-repeat:no-repeat}
 li button:hover,li button[aria-current]{opacity:1}
 li button[aria-current]:before{content:"";position:absolute;inset:0;border:3px solid var(--gold)}
 li span{position:absolute;left:5px;bottom:4px;font:700 italic 12px Arial;text-shadow:0 1px 4px #020e14}
@@ -76,7 +78,7 @@ ol{display:none}
 </header>
 <main>
 <div id="fill"></div>
-<a id="src" aria-label="打开原始分辨率图片" target="_blank" rel="noopener"><img id="image" draggable="false" alt=""></a>
+<a id="src" aria-label="打开原始分辨率图片" target="_blank" rel="noopener"><img id="image" fetchpriority="high" draggable="false" alt=""></a>
 </main>
 <section>
 <div id="counter"><span id="index"></span><small> / 40</small></div>
@@ -133,10 +135,12 @@ const url=i=>number(i)+'-'+shots[i][0]+'.jpg'
 const list=document.querySelector('ol')
 let current=-1
 const buttons=shots.map(([title],i)=>{
- const li=document.createElement('li'),b=document.createElement('button'),t=document.createElement('img'),n=document.createElement('span')
+ const li=document.createElement('li'),b=document.createElement('button'),t=document.createElement('i'),n=document.createElement('span')
  b.setAttribute('aria-label',title)
  b.title=title
- t.alt='';t.src=url(i);t.loading='lazy'
+ // Each cell of contact.jpg shows one item. Only the main viewer fetches a full-size frame.
+ t.setAttribute('aria-hidden','true')
+ t.style.backgroundPosition=i%8*100/7+'% '+Math.floor(i/8)*25+'%'
  n.textContent=number(i)
  b.append(t,n);li.append(b);list.append(li)
  b.onclick=()=>show(i)

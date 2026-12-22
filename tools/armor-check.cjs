@@ -59,8 +59,17 @@ async function trial(browser,width,height,touch){
   await initial(link.href)
   const run={viewport:[width,height],touch}
   assert.equal(await read(()=>pilot.mode),'suit')
+  assert(await read(()=>!document.getElementById('deploy').hidden&&
+    ['arsenal','dashboard','touchpilot','instruments','challenge'].every(id=>{
+      const css=getComputedStyle(document.getElementById(id))
+      return css.visibility==='hidden'&&Number(css.opacity)===0
+    })),width+' controls overlapped the deployment title')
   await snap('intro')
   await step(3.1)
+  await page.waitForFunction(()=>{
+    const css=getComputedStyle(document.getElementById('arsenal'))
+    return css.visibility==='visible'&&Number(css.opacity)>.995
+  },null,{timeout:2400})
   assert.deepEqual(await read(()=>[pilot.suit.root.visible,w.ship.root.visible,pilot.suit.sleeves.visible,systems.suit.energy]),[true,false,false,100])
   const skillButtons='#skills button,#touchpilot button,#switcher button,#challenge,#tracker,#actions button'
   await snap('suit')

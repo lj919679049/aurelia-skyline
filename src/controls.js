@@ -36,7 +36,6 @@ export class Controls{
     clearTimeout(this.longPress)
     clearTimeout(this.launchDelay)
     this.trigger=null
-    this.stickPointer=null
     this.continuous=false
     document.querySelector('#fire')?.classList.remove('on')
     this.game.pilot.systems.fireHeld=false

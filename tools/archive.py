@@ -15,7 +15,7 @@ items = [root / name for name in base]
 globs = [
     'src/*.js', 'lib/*.js', 'assets/*.jpg', 'tools/*.py', 'tools/*.cpp',
     'tools/*.cjs', 'tools/*.mjs', 'docs/*.json', 'docs/*.md',
-    'preview/实机图集.html', 'preview/[0-9][0-9]-*.jpg'
+    'preview/实机图集.html', 'preview/contact.jpg', 'preview/[0-9][0-9]-*.jpg'
 ]
 for pattern in globs:
     items.extend(sorted(root.glob(pattern)))

@@ -911,7 +911,8 @@ body[data-view=面罩] #notice{top:17.7%}
 @media(max-height:465px) and (orientation:landscape){
   #deploy{top:52%;left:13%}
 }
-body[data-mode=suit]:has(#deploy:not([hidden])) :is(#dashboard,#arsenal,#instruments,#touchpilot,#challenge,#direction){opacity:0}
+/* Start the reveal with a clean view. Fade controls in only after the title clears. */
+body[data-mode=suit]:has(#deploy:not([hidden])) :is(#dashboard,#arsenal,#instruments,#touchpilot,#challenge,#direction){opacity:0;visibility:hidden;transition:none}
 body[data-mode=suit] :is(#dashboard,#arsenal,#instruments,#touchpilot,#challenge,#direction){transition:opacity .22s}
 body[data-mode=suit] #deploy{pointer-events:none}
 @media(max-width:575px) and (orientation:portrait){
