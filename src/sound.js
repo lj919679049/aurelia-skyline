@@ -106,6 +106,64 @@ export class Soundscape {
     else source.start(t)
     source.stop(t+duration+.01)
   }
+  // Armour transients share the same compressor as the city. Pan follows
+  // the contributing palm or the bearing of the incoming shot.
+  arm(kind,side=0){
+    if(!this.enabled||!this.ctx||this.paused)return
+    const k=this.random(.974,1.032)
+    const osc=(pitch,endPitch,duration,level,rise=.008,delay=0,sustain=0,x=side)=>
+      this.burstSound({pitch:pitch*k,endPitch:endPitch*k,high:7600,low:5346,noise:false,duration,level,rise,delay,sustain,side:x*.48})
+    const wash=(high,low,duration,level,band=1.3,rise=.007,delay=0,sustain=0,x=side)=>
+      this.burstSound({high:high*k,low,duration,level,band,rise,delay,sustain,side:x*.66})
+    if(kind==='palm'){
+      osc(746,105,.192,.075,.004)
+      osc(204,37,.196,.146)
+      wash(4171,485,.249,.327,1.38,.003)
+      wash(938,2012,.226,.143,4.88,.026)
+    }else if(kind==='charge'){
+      for(const n of [1,1.504])osc(93*n,537*n,.841,.057,.496)
+      wash(311,3810,.804,.28,1.63,.481)
+    }else if(kind==='beam'){
+      osc(112,34,1.122,.31,.008,.012,.29)
+      osc(313,97,.896,.067,.011,0,.22)
+      for(const x of [-1,1]){
+        wash(4821,511,1.112,.388,.82,.022,0,.242,x)
+        wash(1771,214,1.464,.527,2.3,.115,.057,.182,x)
+      }
+    }else if(kind==='guard'||kind==='return'){
+      const ret=kind==='return'
+      osc(ret?478:147,ret?1158:232,.59,.116)
+      osc(ret?819:298,ret?1844:446,.61,.038,.043)
+      wash(ret?6226:312,ret?691:3955,.684,.32,1.2,.057)
+      osc(87,38,.697,.179,.026)
+    }else if(kind==='dash'||kind==='deploy'){
+      for(const x of [-1,1]){
+        wash(326,3148,.732,.378,1.21,.167,x<0?0:.039,.032,x)
+        wash(1413,126,.972,.577,.92,.052,.231,.085,x)
+        osc(109,39,.817,.108,.036,.073,0,x)
+      }
+      if(kind==='deploy')for(let i=0;i<5;i++)wash(3925,412,.138,.297,1.62,.006,.058+i*.113,0,i%2?1:-1)
+    }else if(kind==='mini'){
+      wash(5742,218,.41,.3,.974)
+      osc(284,46,.24,.121)
+    }else if(kind==='incoming'||kind==='lock'){
+      const alert=kind==='incoming'
+      for(let i=0;i<(alert?2:3);i++){
+        const h=alert?744:1154+192*i
+        osc(h,h*(alert?.93:1.17),alert?.197:.079,alert?.076:.049,.007,(alert?.23:.069)*i)
+      }
+    }else if(kind==='hostile'){
+      osc(436,71,.536,.106)
+      wash(1718,237,.382,.46,1.08)
+    }else if(kind==='chip'){
+      wash(6238,1742,.164,.132,1.6,.004)
+      osc(986,425,.117,.035,.002)
+    }else if(kind==='hurt'||kind==='land'){
+      osc(122,31,.438,.385,.007)
+      wash(816,89,.772,.874,1.12,.011)
+      wash(3785,427,.431,.502,1.53,.006)
+    }
+  }
   launch(side){
     if(!this.enabled)return
     const k=this.random(.94,1.04),x=side*.61
@@ -165,6 +223,14 @@ export class Soundscape {
     set(this.low,air?42+34*s:42+s*26,.053+.025*s)
     set(this.high,air?289+s*355:235+s*85,air?.006+.008*s:.005)
     set(this.turbine,air?612+s*1190:429+s*911,air?.053+s*.086:.039)
+    if(p.armored){
+      const k=p.systems.suit,b=k.beam,u=b&&!b.firing?k.beamPower:0,field=k.guarding
+      const jet=(1-k.ground)*(.46+.199*sin(t*2.87)+s*.63+k.rush*.26)
+      set(this.motor,74+155*s+field*35,.016+.017*jet)
+      set(this.low,49+38*s,.031+.039*jet)
+      set(this.high,317+310*s+u*321,.004+.015*field+.014*u,.046)
+      set(this.turbine,767+s*1246+235*jet,.027+.081*jet)
+    }
     let railSound=0
     if(air){
       for(const unit of p.rail.units){

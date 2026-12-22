@@ -244,7 +244,7 @@ export function cockpit(r){
   return {
     root,wings,
     update(p,c){
-      root.visible=p.airborne&&p.view===2&&!p.landscape
+      root.visible=p.mode==='air'&&p.view===2&&!p.landscape
       if(!root.visible)return
       stick.rotation.z=-p.spin*.489
       stick.rotation.x=-p.pitch*.817

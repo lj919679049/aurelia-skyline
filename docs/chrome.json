@@ -1,8 +1,8 @@
 {
   "target": "single file, offline",
-  "engine": "Chrome 159.0.8154.108",
+  "engine": "Chrome 159.0.8154.113",
   "challenges": {
-    "minAltitude": 2.486588335587437,
+    "minAltitude": 2.486544076374818,
     "convoy": [
       2,
       1,
@@ -20,7 +20,7 @@
     "tower": {
       "id": 181,
       "name": "曜金中心",
-      "top": 138.92098929001554,
+      "top": 138.91318348495608,
       "pieces": 32,
       "kind": "building",
       "gone": false
@@ -39,11 +39,11 @@
     "special": 8,
     "escortDistance": 204.9,
     "move": [
-      5.04,
-      125.08,
-      1518.73,
-      0.77,
-      59.16
+      4.72,
+      124.5,
+      1519.46,
+      0.76,
+      58.6
     ],
     "photo": [
       2880,
@@ -67,9 +67,9 @@
     "twoPointers": true,
     "pinch": 0.56,
     "threeFingers": [
-      -0.19,
-      81.12,
-      1517.59,
+      -0.18,
+      82.58,
+      1518.98,
       2
     ],
     "fire": true,

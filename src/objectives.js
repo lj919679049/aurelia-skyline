@@ -68,11 +68,67 @@ function drone(){
   return b.geometry()
 }
 export function objective(w,store,key,pos,scale=1){
-  const geom=store[key]??=(key==='gate'?gate(false):key==='next'?gate(true):key==='pad'?drop():drone())
+  const geom=store[key]??=(key==='gate'?gate(false):key==='next'?gate(true):key==='pad'?drop():key==='eclipse'?eclipse():drone())
   const m=new T.Mesh(geom,w.mat)
   m.name=key
   m.position.copy(pos);m.scale.setScalar(scale)
   m.layers.set(4);m.layers.enable(5)
   w.scene.add(m)
   return m
+}
+// Eclipse is seen head-on. Faceted swept wings, outboard drives and offset
+// arcs keep the silhouette legible at 180–280 metres.
+function eclipse(){
+  const b=new Batch('蚀星 · 重型核心')
+  const dark=0x131426,armor=0x382648,crimson=0xbd1f28,molten=0xff470d,brass=0xcf7e55
+  b.hull([[-8,3.2,3.1],[-5.2,6.8,5.4],[.7,8.6,6.45],[4.4,6.3,4.97],[11,3.1,2.26]],dark,SKIN,24,.738)
+  b.hull([[-8.2,3.44,3.36],[-7,4.43,4.197],[-5.4,4.24,4.4]],armor,METAL,20,.8)
+  b.ell(0,0,-7.13,2.84,2.64,2.74,molten,LIGHT,24,12,1.93)
+  b.ell(0,0,-9.23,1.44,1.44,.84,0xfff287,LIGHT,24,12,2.83)
+  const arc=(r,z,a0,a1,size,color,k)=>b.tube(range(31,i=>{
+    const a=a0+(a1-a0)*i/30
+    return V(r*cos(a),r*sin(a),z)
+  }),size,color,k,8,k===LIGHT?1.71:0)
+  arc(3.046,-8.86,0,TAU,.269,brass,METAL)
+  for(let j=0;j<8;j++){
+    const a=j*TAU/8
+    arc(3.75,-7.959,a,a+.63,.241,crimson,SKIN)
+    arc(3.746,-8.206,a,a+.56,.128,molten,LIGHT)
+  }
+  for(const s of [-1,1]){
+    const pt=(x,y,z)=>V(s*x,y,z)
+    const offset=s<0?PI:0
+    arc(10.71,3.2,offset+.16,offset+PI-.16,.83,dark,SKIN)
+    arc(10.65,2.53,offset+.32,offset+PI-.15,.243,molten,LIGHT)
+    for(let k=0;k<3;k++){
+      const a=offset+.345+k*.821
+      arc(11.27,3.1,a,a+.22,.88,crimson,METAL)
+    }
+    b.hull([[-6.38,1.21,1.86,.764,s*5.6,-.36*s],[-1.2,2.47,3.44,1.16,s*6.3,-.21*s],
+      [4.1,2.76,3.34,.99,s*7.08,-.29*s],[8.84,.92,1.35,.09,s*6.37]],crimson,SKIN,10,.71)
+    const fin=(base,shoulder,tip,keel,hue)=>{
+      const scale=shoulder.clone().sub(base).length()*.108
+      const ridge=base.clone().lerp(tip,.451)
+      ridge.z-=2.74
+      const back=ridge.clone();back.z+=scale*2.86+2.86
+      for(const [p,q,c] of [[base,shoulder,hue],[shoulder,tip,hue],[tip,keel,armor],[keel,base,dark]]){
+        b.tri(p,q,ridge,c,SKIN)
+        b.tri(q,p,back,armor,SKIN)
+      }
+      b.line(keel,tip,.18,brass,TRIM,5)
+      b.line(ridge,tip,.157,molten,LIGHT,5,1.84)
+    }
+    fin(pt(5,1,-1),pt(16,5,.5),pt(30,10,5),pt(19,-1,1),crimson)
+    fin(pt(8,-1,-.4),pt(19,-1.1,1),pt(28,-5,8),pt(17,-4,3),dark)
+    fin(pt(5,-1,0),pt(13,-.5,1),pt(18,-12,-4),pt(9,-5,1),crimson)
+    fin(pt(7,3,3),pt(12,9,4),pt(24,15,9),pt(17,5,7),armor)
+    b.hull([[-5,1.71,1.66,-.4,s*14],[-2,2.56,2.6,-.37,s*14],[5,2.43,2.23,.6,s*14],
+      [11,1.71,1.47,.97,s*14]],dark,METAL,12,.724)
+    b.ell(s*14,-.4,-4.79,1.24,1.25,1,molten,LIGHT,16,8,1.91)
+    for(let i=0;i<4;i++){
+      b.beam(pt(8.6+i*1.06,1.16+i*.18,-3.17),pt(9.7+i*.92,3.35+i*.45,-2.48),.42,.56,brass,METAL)
+      b.line(pt(9+i*.947,-.4,-3.19),pt(8+i*.947,-2.74,-3.21),.155,molten,LIGHT,6,1.98)
+    }
+  }
+  return b.geometry()
 }

@@ -9,6 +9,22 @@ export function steer(a){
     const afterCoast=p.p.y+p.motion.y/4.6
     controls.lift=afterCoast<y-3?1:afterCoast>y+3?-1:0
   }
+  if(a.arena){
+    const f=s.suit
+    if(a.arena.alarm>.59&&!f.guardTime){
+      if(!f.cool.guard&&f.energy>=18)f.use('guard')
+      else {
+        const threat=a.arena.bolts.find(b=>!b.back&&b.aim.distanceTo(p.p)<9)
+        controls.turn=threat?.aim.x>0?-1:1
+      }
+    }
+    if(!a.nextWave){
+      if(!f.cool.swarm&&f.energy>=43)f.use('swarm')
+      if(!f.cool.beam&&f.energy>=62&&!f.lockClock)f.use('beam',true)
+      if(f.energy>=21)s.fire()
+    }
+    return controls
+  }
   if(a.id==='race'){
     controls.drive=1
     controls.boost=true

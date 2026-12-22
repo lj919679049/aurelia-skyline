@@ -58,7 +58,7 @@ async function run(){
     await key('g')
     await see('#career')
     result.jobs=await at('[data-start]').count()
-    assert.equal(result.jobs,6)
+    assert.equal(result.jobs,7)
     await at('[data-start=convoy]').click()
     await key('Space')
     await page.waitForFunction(()=>document.getElementById('count').textContent.includes('25 分'),null,{timeout:6000})

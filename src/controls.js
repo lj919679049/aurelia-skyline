@@ -1,6 +1,6 @@
 import {clamp,hypot,max} from './math.js'
 const keys={
-  Digit1:'air',Digit2:'rail',KeyC:'camera',KeyV:'camera',KeyL:'sky',KeyM:'audio',
+  Digit1:'air',Digit2:'rail',Digit3:'suit',KeyC:'camera',KeyV:'camera',KeyL:'sky',KeyM:'audio',
   KeyR:'reset',KeyH:'hide',KeyP:'photo',KeyZ:'full',KeyG:'jobs',KeyY:'repair',Tab:'map',
   Escape:'pause',KeyO:'pause',Slash:'pause',KeyX:'rate',KeyJ:'subject',KeyT:'tour'
 }
@@ -36,9 +36,13 @@ export class Controls{
     clearTimeout(this.longPress)
     clearTimeout(this.launchDelay)
     this.trigger=null
+    this.stickPointer=null
     this.continuous=false
     document.querySelector('#fire')?.classList.remove('on')
     this.game.pilot.systems.fireHeld=false
+    if(this.game.pilot.systems.suit)this.game.pilot.systems.suit.chargeHeld=false
+    this.focusFinger=null
+    this.palmFinger=null
     this.game.pilot.orbit.dragging=false
     this.steer={x:0,y:0}
     this.thumb.style.transform=''
@@ -63,6 +67,11 @@ export class Controls{
       if(e.code==='Space'&&e.target.tagName==='BUTTON'&&ui.layer!=='play')return
       if(e.code==='Enter'&&ui.layer==='achieved'&&e.target.tagName!=='BUTTON'){ui.action('cancel');return}
       if(e.code==='Enter'&&ui.layer==='photo'&&e.target.tagName!=='BUTTON'){ui.action('save');return}
+      if(p.armored&&['play','hidden'].includes(ui.layer)&&['KeyF','KeyV','KeyX'].includes(e.code)){
+        e.preventDefault()
+        if(!e.repeat)p.systems.suit.use({KeyF:'beam',KeyV:'swarm',KeyX:'guard'}[e.code],true)
+        return
+      }
       if((e.code==='Space'||e.code==='KeyF')&&['play','hidden'].includes(ui.layer)){
         e.preventDefault()
         if(e.repeat)return
@@ -94,7 +103,8 @@ export class Controls{
     })
     window.addEventListener('keyup',e=>{
       this.held.delete(e.code)
-      if(e.code==='Space'||e.code==='KeyF')p.systems.fireHeld=false
+      if(e.code==='KeyF'&&p.systems.suit)p.systems.suit.chargeHeld=false
+      if(e.code==='Space'||e.code==='KeyF'&&!p.armored)p.systems.fireHeld=false
     })
     window.addEventListener('blur',()=>this.release())
     c.addEventListener('contextmenu',e=>e.preventDefault())
@@ -102,6 +112,7 @@ export class Controls{
       if(e.button===1){p.resetLook();ui.redraw=true;return}
       if(e.button!==0&&e.button!==2)return
       if(!['play','hidden','photo'].includes(ui.layer))return
+      if(p.armored)p.systems.suit.cutIntro()
       if(e.pointerType==='mouse'&&e.button===0&&p.airborne&&ui.layer==='play'){
         clearTimeout(this.pendingClick)
         this.continuous=false
@@ -159,7 +170,7 @@ export class Controls{
             p.resetLook()
             p.systems.center()
             ui.redraw=true
-          }else if(!firing&&(e.pointerType==='mouse'||['clear','intercept','convoy'].includes(ui.activities.id))&&button===0&&p.airborne&&ui.layer==='play'){
+          }else if(!firing&&(e.pointerType==='mouse'||p.armored||['clear','intercept','convoy'].includes(ui.activities.id))&&button===0&&p.airborne&&ui.layer==='play'){
             const x=e.clientX/innerWidth,y=e.clientY/innerHeight
             this.pendingClick=setTimeout(()=>{
               if(ui.layer!=='play'||!p.airborne)return
@@ -204,6 +215,39 @@ export class Controls{
       this.thumb.style.transform=''
     }
     for(const type of ['pointerup','pointercancel','lostpointercapture'])base.addEventListener(type,stickEnd)
+    for(const button of document.querySelectorAll('[data-skill]')){
+      const id=button.dataset.skill
+      const press=e=>{
+        if(!p.armored||ui.layer!=='play')return
+        const s=p.systems
+        s.center()
+        if(id==='palm'){
+          if(this.palmFinger!=null)return
+          this.palmFinger=e?.pointerId
+          s.repeating=false;s.fireHeld=!!e;s.fire()
+        }else{
+          if(id==='beam'&&e)this.focusFinger=e.pointerId
+          s.suit.use(id,!!e)
+        }
+      }
+      button.addEventListener('pointerdown',e=>{
+        if(e.button!==0)return
+        e.preventDefault()
+        button.setPointerCapture(e.pointerId)
+        press(e)
+      })
+      const release=e=>{
+        if(id==='beam'&&e.pointerId===this.focusFinger){
+          this.focusFinger=null
+          if(p.systems.suit)p.systems.suit.chargeHeld=false
+        }
+        if(id==='palm'&&e.pointerId===this.palmFinger){
+          this.palmFinger=null;p.systems.fireHeld=false
+        }
+      }
+      for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,release)
+      button.addEventListener('click',e=>{button.blur();if(e.detail===0&&!e.pointerType)press()})
+    }
     const fire=document.querySelector('#fire')
     fire.addEventListener('pointerdown',e=>{
       if(this.trigger)return
@@ -217,7 +261,7 @@ export class Controls{
         this.trigger.continuous=true
         p.systems.repeating=this.trigger.manual
         p.systems.fireHeld=true
-      },346)
+      },p.armored?184:346)
     })
     fire.addEventListener('pointermove',e=>{
       const f=this.trigger

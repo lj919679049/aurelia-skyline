@@ -79,13 +79,12 @@ ol{display:none}
 <a id="src" aria-label="打开原始分辨率图片" target="_blank" rel="noopener"><img id="image" draggable="false" alt=""></a>
 </main>
 <section>
-<div id="counter"><span id="index"></span><small> / 32</small></div>
+<div id="counter"><span id="index"></span><small> / 40</small></div>
 <div id="caption" aria-live="polite"><h1></h1><p></p></div>
 <nav aria-label="翻页"><button id="prev" aria-label="上一张">←</button><button id="next" aria-label="下一张">→</button></nav>
 </section>
 <ol aria-label="选择图片"></ol>
 <script>
-if(location.protocol==='https:'||location.protocol==='http:')document.querySelector('header a').href='../'
 const shots=[
  ['海湾起航','从南侧河口出发。头顶是巨月，正前方是悬在水面上空的天空之城。'],
  ['巨月','到「月海云端」切换星夜。在拍照模式隐藏飞行器，就能看见完整月面。'],
@@ -118,7 +117,15 @@ const shots=[
  ['触屏护航','自动伴飞时可以直接点目标。左下角显示脉冲冷却时间，准备好后点按释放。'],
  ['触屏驾驶','横屏适合穿桥。按住下降接近水面，用左手摇杆微调机头。'],
  ['云下车流','切到俯瞰视角，主路和路口有不同色温的灯光，前灯与尾灯跟随车辆移动。'],
- ['滨海夜行','从绿荫大道望向中央悬岛。按 H 隐去仪表，或按 P 冻结当前画面拍照。']
+ ['滨海夜行','从绿荫大道望向中央悬岛。按 H 隐去仪表，或按 P 冻结当前画面拍照。'],
+ ['白隼战甲','按 3 切换到白隼 K-09。展开机翼后，按 E 升空，按 Q 降落。'],
+ ['贴水突进','按住 Shift 让足底和背部推进器全速工作。松开后按 B 刹停。'],
+ ['面罩视角','按 C 切到面罩。按住空格，双手交替射出掌心脉冲，瞄准桥面连打两发。'],
+ ['聚能胸炮','鼠标指向楼体，按住 F 蓄能。松开后发射，蓄满会自动放出持续光束。'],
+ ['肩部齐射','按 V 升起双肩发射舱，一次最多追踪六个目标。目标之间的建筑也能截住弹道。'],
+ ['相位护盾','开盾后按住突进，高速撞向可破坏建筑或桥面，使战甲打出一记重拳。'],
+ ['天幕交锋','敌弹沿预警线来袭，用 A、D 横移或按 X 反弹。对付蚀星要先击破两侧的护盾节点。'],
+ ['月下展翼','切到展翼视角，按 L 换到星夜，拖动镜头可以从各个方向观察战甲细节。']
 ]
 const $=id=>document.getElementById(id)
 const number=i=>String(i+1).padStart(2,'0')
@@ -138,6 +145,9 @@ const buttons=shots.map(([title],i)=>{
 function show(i){
  current=(i+shots.length)%shots.length
  const [title,copy]=shots[current]
+ const target=current===38?'?arena':current>=32?'?suit':''
+ const web=location.protocol==='https:'||location.protocol==='http:'
+ document.querySelector('header a').href=(web?'../':'../弦月湾-天空之城.html')+target
  const photo=url(current)
  $('index').textContent=number(current)
  $('image').alt=title

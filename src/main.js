@@ -45,6 +45,8 @@ async function start(){
   canvas.addEventListener('webglcontextrestored',()=>{
     driver.bakedSun=null;driver.force=true;ui.redraw=true
   })
+  if(query.has('arena'))ui.startJob('arena')
+  else if(query.has('suit'))ui.action('suit')
   await load(92,'正在点亮弦月湾')
   pilot.update(0)
   w.rail.update(0,driver.camera.position)

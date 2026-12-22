@@ -12,7 +12,7 @@ async function survey(touch){
       const rgba=new Uint8Array(width*height*4)
       const dark=[]
       const report={size:[width,height],compact:r.compact,hdr:r.hdr,samples:r.hdrTarget.samples,
-        spots:0,train:0,flightViews:0,tour:0,events:0,badChannels:0,glErrors:[],darkest:255,lightest:0,minContrast:255}
+        spots:0,train:0,flightViews:0,armor:0,tour:0,events:0,badChannels:0,glErrors:[],darkest:255,lightest:0,minContrast:255}
       function inspect(key,name){
         report[key]++
         const bad=lens.invalid()
@@ -78,6 +78,26 @@ async function survey(touch){
       }
       for(let sky=0;sky<3;sky++)sample('clear',sky,[14,41,69,100,166,212])
       for(const id of ['race','intercept','carry','stamps','convoy'])sample(id,1,[12,27,65])
+      for(let sky=0;sky<3;sky++){
+        sys.reset()
+        for(let view=0;view<4;view++){
+          lens.photo({mode:'suit',view,sky,at:13.57})
+          inspect('armor','K-09 '+view+'/'+sky)
+        }
+        a.start('arena')
+        const skill=sys.suit
+        for(let tick=0;tick<=151;tick++){
+          if(tick===1)sys.fire()
+          if(tick===61)skill.use('guard')
+          if(tick===90)skill.use('swarm')
+          if(tick===119)skill.use('beam')
+          p.update(1/30);sys.update(1/30)
+          if(![6,53,76,101,129,143].includes(tick))continue
+          r.render(p.clock,0,true)
+          inspect('armor','duel '+sky+'/'+tick)
+        }
+        a.cancel()
+      }
       report.lowContrast=dark
       return report
     },{width,height,touch})
@@ -91,6 +111,7 @@ async function survey(touch){
     assert.equal(report.spots,75)
     assert.equal(report.train,90)
     assert.equal(report.flightViews,12)
+    assert.equal(report.armor,30)
     assert.equal(report.tour,touch?33:51)
     assert.equal(report.events,33)
     assert.deepEqual(report.glErrors,[])

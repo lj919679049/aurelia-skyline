@@ -274,7 +274,7 @@ export class Navigation{
     const points=p.airborne?indices.map(i=>SPOTS[i]):p.w.route.stops
     const labels=p.airborne?kind===2?specialLabels:kind===1?placeLabels:airLabels:stopLabels
     document.querySelector('#map-title').textContent=p.airborne?'城市地图':'环城高铁'
-    document.querySelector('#map-descr').textContent=p.airborne?'选择地标，将飞行器移至观景位置。':'选择车站，从进站前的弯道开始巡航。'
+    document.querySelector('#map-descr').textContent=p.airborne?(p.armored?'选择地标，穿战甲前往。':'选择地标，将飞行器移至观景位置。'):'选择车站，从进站前的弯道开始巡航。'
     if(p.airborne&&kind===2)document.querySelector('#map-descr').textContent='可加入飞艇编队，或近距离探索滨水街区。'
     if(p.systems.activities.job)document.querySelector('#map-descr').textContent='选择目的地将结束本次挑战。'
     drawChart(this.chart,p,this.map,true)

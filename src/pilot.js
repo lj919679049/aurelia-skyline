@@ -1,3 +1,5 @@
+import {buildSuit} from './suit-model.js'
+import {suitStep,suitCamera} from './suit-flight.js'
 import {lanes,hullPosition} from './fleet.js'
 import {observationSeat} from './saloon.js'
 import {V,PI,TAU,cos,sin,atan2,hypot,rad,mix,clamp,abs,min,max,smooth,mod,lerp,forward,right,heading,UP,ease,angleDiff} from './math.js'
@@ -44,7 +46,7 @@ export const SPOTS=[
   {name:'北湾巨月',en:'NORTH MOON',p:[17,12,-865],yaw:16,tilt:6,sky:1},
   {name:'飞艇伴飞',en:'FORMATION FLIGHT',p:formation.p.toArray(),yaw:formation.yaw/rad,tilt:formation.tilt/rad,escort:true}
 ]
-export const angles={air:['尾随','广角','座舱','俯瞰'],rail:['追车','车顶','前窗','全列','观景席']}
+export const angles={suit:['追随','远景','面罩','展翼'],air:['尾随','广角','座舱','俯瞰'],rail:['追车','车顶','前窗','全列','观景席']}
 export const speedSteps=[1,1.5,2,.5]
 const cap=2050
 function empty(){return{turn:0,drive:0,lift:0,boost:false,stop:false}}
@@ -55,7 +57,8 @@ export class Pilot{
     this.r=world.r
     this.ship=world.ship
     this.rail=world.rail
-    this.modeView={air:0,rail:0}
+    this.modeView={air:0,rail:0,suit:0}
+    this.suit=null
     this.clock=0
     this.orbit={yaw:0,tilt:0,zoom:1,dragging:false,returning:0}
     this.camDir=0
@@ -70,7 +73,8 @@ export class Pilot{
     this.place(0)
     this.onNotice=()=>{}
   }
-  get airborne(){return this.mode==='air'}
+  get airborne(){return this.mode!=='rail'}
+  get armored(){return this.mode==='suit'}
   get view(){return this.modeView[this.mode]}
   get escorting(){return this.airborne&&SPOTS[this.spot]?.escort===true}
   holdFormation(){
@@ -109,7 +113,7 @@ export class Pilot{
     this.lookAtHeight=u.tilt*rad
     this.camTilt=this.lookAtHeight
     this.speedBlend=0
-    this.modeView.air=0
+    this.modeView.air=this.modeView.suit=0
     this.aimTilt=this.aimHold=this.aimGoal=this.dropView=0
     this.resetLook()
     this.r.force=true
@@ -143,7 +147,20 @@ export class Pilot{
   }
   switch(mode){
     if(mode===this.mode)return
+    if(mode==='suit'&&!this.suit){
+      this.suit=buildSuit(this.r)
+      this.suit.paint(this.systems?.activities?.palette||0)
+    }
+    if(this.armored||mode==='suit'){
+      if(mode==='suit')this.systems?.arm?.()
+      this.systems?.clear?.()
+      this.modeView.suit=0
+    }
     this.mode=mode
+    if(mode==='air'){
+      this.p.y=max(this.p.y,2.37+4.19*smooth((min(abs(this.p.x),abs(this.p.z))-55)/21))
+      this.w.walls.resolve(this.p,6.225,3.257)
+    }
     this.stop()
     this.resetLook()
     this.r.force=true
@@ -152,6 +169,7 @@ export class Pilot{
     this.syncCraft()
   }
   changeView(next=(this.view+1)%angles[this.mode].length){
+    if(this.armored)this.systems?.suit?.cutIntro()
     this.modeView[this.mode]=next
     this.resetLook()
     this.r.force=true
@@ -204,6 +222,7 @@ export class Pilot{
     for(const update of this.w.mechanisms)update(this.clock)
   }
   step(dt,{turn,drive,lift,boost,stop}){
+    if(this.armored)return suitStep(this,dt,{turn,drive,lift,boost,stop})
     const speed=this.motion.length(),power=clamp(speed/124,0,1)
     if(turn||drive||lift||boost||stop){
       this.wasActive=true
@@ -259,13 +278,19 @@ export class Pilot{
   }
   syncCraft(){
     const {root}=this.ship
-    root.visible=this.airborne&&this.view!==2&&!this.landscape
+    if(this.suit){
+      if(!this.armored||this.view!==2||this.landscape)this.suit.sleeves.visible=false
+      this.suit.root.visible=this.armored&&this.view!==2&&!this.landscape
+      if(this.armored)this.suit.pose(this,this.systems?.suit)
+    }
+    root.visible=this.mode==='air'&&this.view!==2&&!this.landscape
     const bob=Math.sin(this.clock*1.5)*.123*(1-this.speedBlend)
     root.position.copy(this.p).y+=bob
     root.rotation.set(this.pitch,-this.yaw,this.roll+.0098*sin(this.clock*1.342),'YXZ')
     this.ship.thrust(this.speedBlend,this.clock)
   }
   rotate(dx,dy){
+    if(this.armored)this.systems?.suit?.cutIntro()
     const o=this.orbit
     o.returning=0
     o.yaw=mod(o.yaw-dx+PI,TAU)-PI
@@ -284,7 +309,8 @@ export class Pilot{
     const tall=clamp((1.35-c.aspect)/.88,0,1),narrow=clamp((.82-c.aspect)/.39,0,1)
     let fov=60+tall*15
     let bank=0
-    if(this.airborne){
+    if(this.armored)fov=suitCamera(this,dt)
+    else if(this.airborne){
       const v=this.view
       const speed=this.speedBlend
       const p=this.ship.root.position
@@ -371,9 +397,10 @@ export class Pilot{
     }
     if(this.view===2||this.view===4)fov=clamp(fov*Math.sqrt(o.zoom),36,96)
     c.fov=fov
-    c.near=this.view===4?.19:this.view===2?.414:this.airborne&&c.position.distanceTo(this.p)<10?.86:1.932
+    if(!this.armored)c.near=this.view===4?.19:this.view===2?.414:this.airborne&&c.position.distanceTo(this.p)<10?.86:1.932
     c.updateProjectionMatrix()
     c.updateMatrixWorld(true)
+    if(this.armored)this.suit.visor(this,this.systems?.suit)
     this.w.cockpit?.update(this,c)
     this.w.lounge?.update(this)
   }

@@ -34,6 +34,7 @@ export class Interface{
     this.start=performance.now()
     this.lastClick=0
     this.lastAudio=-1
+    pilot.onSuitView=()=>this.sync()
     pilot.onNotice=(t,reason)=>this.notify(t,reason==='guard'?2050:1270)
     this.startActions()
     this.sync()
@@ -67,7 +68,15 @@ export class Interface{
     const full=document.querySelector('#settings [data-act=full] span')
     if(full)txt(full,document.fullscreenElement||document.webkitFullscreenElement?'退出全屏':'全屏')
     const subject=document.querySelector('[data-act=subject]')
-    const label=this.pilot.landscape?'显示飞行器':'隐藏飞行器'
+    const armored=this.pilot.armored
+    const label=(this.pilot.landscape?'显示':'隐藏')+(armored?'战甲':'飞行器')
+    subject.title=label+'  J'
+    subject.querySelector('use').setAttribute('href',armored?'#i-suit':'#i-ship')
+    txt(id('fire').querySelector('span'),armored?'掌炮':'发射')
+    id('fire').setAttribute('aria-label',armored?'掌心连发':'发射导弹')
+    id('fire').querySelector('use').setAttribute('href',armored?'#i-palm':'#i-shot')
+    txt(id('thrust').querySelector('span'),armored?'突进':'加力')
+    txt(id('pulse').querySelector('strong'),armored?'飞艇脉冲':'防御脉冲')
     txt(subject.querySelector('span'),label)
     subject.setAttribute('aria-label',label)
     subject.setAttribute('aria-pressed',String(this.pilot.landscape))
@@ -110,7 +119,16 @@ export class Interface{
     const air=this.pilot.airborne
     const touch=this.ctrl.touch
     const escort=this.activities.id==='convoy'
-    const sheet=escort?[
+    const sheet=this.pilot.armored?[
+      this.activities.arena?['天幕交锋',touch?'左右推摇杆横移 · 躲开红线':key('A D')+' 横移闪避  '+key('Q E')+' 升降']:['白隼战甲',touch?'左摇杆移动，右侧升降与突进':key('W A S D')+' 移动  '+key('Q E')+' 升降'],
+      ['掌炮',touch?'按住连发 · 可拖动瞄准':'点目标或按住空格连发'],
+      ['胸炮 · 36 能量',(touch?'':key('F')+' ')+'轻点蓄能 · 长按增强'],
+      ['齐射 · 28 能量',(touch?'':key('V')+' ')+'同时锁定 6 个目标'],
+      ['护盾 · 18 能量',(touch?'':key('X')+' ')+(escort?'释放防御脉冲':this.activities.arena?'反弹来袭火力 · 回充 12':'开盾后突进可击穿楼桥')],
+      ['推进与急停',touch?'按住突进，松开减速':key('Shift')+' 突进  '+key('B')+' 刹停'],
+      ['视角与拍照',touch?'点镜头切换 · 暂停后拍照':key('C')+' 镜头  '+key('P')+' 拍照'],
+      ['飞行器 / 高铁 / 战甲',touch?'点小地图旁的图标':key('1 2 3')]
+    ]:escort?[
       ['自动伴飞','保护七号飞艇，挡住五波攻击'],
       ['点红框射击','黄色双框需要命中两次'],
       ['自动锁定',touch?'按住发射键':'按住空格'],
@@ -127,7 +145,7 @@ export class Interface{
       ['导弹 / 精确瞄准','按住空格连发 · 点目标发射'],['重建城市',key('Y')]]:[
         ['按固定环线自动巡航','9.19 km · 6 站'],['切换巡航倍速',key('X')],['返回南侧跨河段',key('R')]
       ]),
-      ['飞行 / 高铁 / 挑战',key('1 2 G')],['视角 / 时段 / 声音',key('C L M')],
+      ['飞行 / 高铁 / 战甲 / 挑战',key('1 2 3 G')],['视角 / 时段 / 声音',key('C L M')],
       ['地图 / 拍照 / 纯净视野 / 全屏',key('Tab P H Z')],['环顾 / 缩放 / 镜头回正','拖动 · 滚轮 · 双击']
     ]
     id('shortcuts').innerHTML=sheet.map(([a,b])=>'<div><span>'+a+'</span><span>'+b+'</span></div>').join('')
@@ -237,6 +255,7 @@ export class Interface{
       if(this.layer==='play'||this.layer==='hidden'){
         const a=this.activities
         if(a.standby)a.signal('先开火，开始护航')
+        else if(p.armored)p.systems.suit.use('guard')
         else a.convoy.activate()
       }
       return
@@ -301,19 +320,21 @@ export class Interface{
       this.sync()
       this.redraw=true
     }
-    if(type==='air'||type==='rail'){
+    if(type==='air'||type==='rail'||type==='suit'){
       if(this.pilot.mode===type)return
       this.ctrl.release()
       this.activities.cancel()
       p.systems.center()
       p.landscape=false
       p.switch(type)
+      if(p.armored&&this.layer!=='photo')p.systems.suit.enter()
       this.w.rail.update(0,this.r.camera.position)
       p.update(0)
       this.redraw=true
       this.sync()
       this.sound.chime(type==='rail'?[660,831,988]:[740,1108])
-      this.notify(type==='rail'?'弦月号 · 环线自动巡航':'玄燕 07 · 自由飞行')
+      if(type==='suit')this.notice.classList.remove('shown')
+      else this.notify(type==='rail'?'弦月号 · 环线自动巡航':'玄燕 07 · 自由飞行')
     }
     if(type==='rate'&&!p.airborne){p.cruiseRate();this.redraw=true}
   }
@@ -380,7 +401,7 @@ export class Interface{
       r.canvas.toBlob(blob=>{
         if(!blob){this.notify('无法保存，请检查浏览器下载设置');return}
         link.href=URL.createObjectURL(blob)
-        link.download='弦月湾-'+(p.airborne?'飞行':'环线')+'-'+SKIES[r.timeIndex].name+'-'+Date.now()+'.png'
+        link.download='弦月湾-'+(p.armored?'战甲':p.airborne?'飞行':'环线')+'-'+SKIES[r.timeIndex].name+'-'+Date.now()+'.png'
         document.body.appendChild(link)
         link.click()
         link.remove()

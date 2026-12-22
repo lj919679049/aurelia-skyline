@@ -31,7 +31,10 @@ const quality=process.env.QUALITY||'auto'
         ['环线巡航 · 晴昼',()=>{ui.ctrl.release();ui.action('rail');w.rail.go(171);renderer.time(0,true)}],
         ['车站 · 夜间',()=>{pilot.changeView(1);w.rail.go(w.route.stops[0].d-97);renderer.time(2,true)}],
         ['拆解演练 · 连发',()=>{ui.startJob('clear');renderer.time(0,true);systems.fireHeld=true}],
-        ['云海护航 · 拦截',()=>{ui.startJob('convoy');renderer.time(1,true);systems.fireHeld=true}]
+        ['云海护航 · 拦截',()=>{ui.startJob('convoy');renderer.time(1,true);systems.fireHeld=true}],
+        ['白隼 · 高速突进',()=>{ui.action('suit');ui.jump(0);renderer.time(0,true);ui.ctrl.held.add('ShiftLeft');systems.suit.use('guard')}],
+        ['白隼 · 多重锁定',()=>{ui.ctrl.release();ui.jump(0);renderer.time(2,true);systems.suit.use('swarm');systems.fireHeld=true}],
+        ['白隼 · 天幕交锋',()=>{ui.startJob('arena');renderer.time(1,true);systems.fireHeld=true;systems.suit.use('guard')}]
       ]){
         setup()
         const init=await tick()

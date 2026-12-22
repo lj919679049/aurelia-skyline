@@ -1,13 +1,13 @@
 {
   "singleFile": true,
-  "browser": "159.0.8154.108",
+  "browser": "159.0.8154.113",
   "start": "弦月湾",
   "altitude": 107,
   "firstHit": "摧毁   白浪桥    /   24 块",
   "descendedTo": 2,
   "station": "潮汐港站",
   "airship": "飞艇伴飞",
-  "jobs": 6,
+  "jobs": 7,
   "defended": "护盾 100%",
   "png": [
     2880,

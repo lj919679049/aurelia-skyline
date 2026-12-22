@@ -7,6 +7,12 @@ const assert=require('node:assert/strict')
 const cycles=Number(process.env.CYCLES||16)
 assert(Number.isInteger(cycles)&&cycles>1&&cycles<=100)
 shoot({manual:true,hud:true,width:960,height:540},async page=>{
+  const {steer}=await import('./service.mjs')
+  await page.evaluate('window.duelSteer=('+steer.toString()+');void 0')
+  await page.evaluate(()=>{
+    ui.action('suit');advance(1/30)
+    ui.action('air');advance(1/30)
+  })
   const rounds=[]
   for(let i=0;i<cycles;i++){
     const row=await page.evaluate(()=>{
@@ -17,13 +23,13 @@ shoot({manual:true,hud:true,width:960,height:540},async page=>{
         changed:w.structures.changed.size,pieces:systems.damage.active.length,
         shotsFlying:systems.active.length,gl:gpu.getContext().getError()
       })
-      for(const id of ['clear','intercept','convoy']){
+      for(const id of ['clear','intercept','convoy','arena']){
         ui.startJob(id)
-        systems.fireHeld=true
+        systems.fireHeld=id!=='arena'
         let ticks=0,visible=0
         while(!actions.results&&ticks<63*30){
           if(id==='convoy'&&ticks%60===0&&ticks)ui.action('pulse')
-          advance(1/30,undefined,ticks%9===0)
+          advance(1/30,id==='arena'?duelSteer(actions):undefined,ticks%9===0)
           visible=Math.max(visible,systems.damage.active.length)
           ticks++
         }
@@ -35,6 +41,7 @@ shoot({manual:true,hud:true,width:960,height:540},async page=>{
         for(let t=0;t<56;t++)advance(1/30,undefined,t%10===0)
         if(ui.layer!=='achieved')throw Error('unresolved result '+id)
         ui.action('repair')
+        if(pilot.armored)ui.action('air')
         ui.action('reset')
         advance(1/30)
         steps.push({id,ticks,shots,damage,produced,visible,value,...info()})

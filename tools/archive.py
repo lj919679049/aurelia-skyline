@@ -1,4 +1,4 @@
-"""Build the self-contained project archive, leaving the three MP4s separate."""
+"""Build the self-contained project archive, leaving the videos separate."""
 import hashlib
 import json
 import re
@@ -20,7 +20,7 @@ globs = [
 for pattern in globs:
     items.extend(sorted(root.glob(pattern)))
 items = sorted(set(items))
-if len(list(root.glob('preview/[0-9][0-9]-*.jpg'))) != 32:
+if len(list(root.glob('preview/[0-9][0-9]-*.jpg'))) != 40:
     raise RuntimeError('Incomplete album')
 for path in items:
     if not path.is_file() or path.is_symlink() or path.stat().st_size < 2:

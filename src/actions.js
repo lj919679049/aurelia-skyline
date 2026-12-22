@@ -1,3 +1,4 @@
+import {SuitSystems} from './suit.js'
 import * as T from '../lib/three.module.js'
 import {V,TAU,PI,sin,cos,min,max,clamp,smooth,lerp,forward,rad,hypot} from './math.js'
 import {Batch,METAL,TRIM,LED,LIGHT,SKIN,white,pearl,jet,steel,ice} from './mesh.js'
@@ -47,6 +48,10 @@ export class FlightSystems{
     this.repeating=false
     this.notify=()=>{}
   }
+  arm(){
+    if(!this.suit)this.suit=new SuitSystems(this)
+    return this.suit
+  }
   pointAt(x,y){
     this.aim={x:clamp(x,.014,.986),y:clamp(y,.023,.968),manual:true,age:0}
     this.lockTimer=0
@@ -63,12 +68,13 @@ export class FlightSystems{
       p.p.y=min(1060,this.w.walls.overhead(p.p,5.85)+9.44)
       p.stop()
     }
-    this.w.walls.resolve(p.p,6.225,3.257)
+    this.w.walls.resolve(p.p,p.armored?1.506:6.225,p.armored?1.267:3.257)
     this.w.detailAt(p.r.camera.position)
     p.update(0)
     this.notify('城市已重建')
   }
   clear(){
+    this.suit?.reset()
     for(const s of this.active)this.w.scene.remove(s.mesh)
     this.active.length=0
     this.ammo=this.capacity
@@ -120,6 +126,7 @@ export class FlightSystems{
   }
   fire(mouse=false,precise=false){
     const p=this.p
+    if(p.armored)return this.arm().fire(precise)
     if(!p.airborne||this.cooldown>0||!this.ammo||this.activities?.results)return false
     p.wasActive=true
     const aim=mouse?this.aim:{x:.5,y:.494}
@@ -172,14 +179,19 @@ export class FlightSystems{
     const {hit,target,dir}=q
     const drone=hit.drone
     const surface=hit.body
-    const good=drone?this.activities?.strikeDrone(drone):surface&&!surface.gone&&target.y<=surface.limit+.01
+    const good=drone?this.activities?.strikeDrone(drone,q.suit):surface&&!surface.gone&&target.y<=surface.limit+.01
     if(!good&&!surface&&!hit.fixed&&target.y>7&&!drone)return
     const wet=target.y<2.71&&seaAt(target)
+    const graze=drone?.alive&&this.activities?.arena
     if(wet)this.effects.impact(target,true,14.7)
     if(hit.fixed){
       this.effects.burst(target,.576)
       this.feedback={action:'防护区域',name:hit.fixed,time:1.24}
-    }else if(good||!surface)this.effects.burst(target,drone?(this.activities?.convoy?(drone.alive?.215:.476):.718):wet?.68:1)
+    }else if(graze)this.effects.chip(target,1.19,6,true)
+    else if(good||!surface){
+      const blast=drone?.boss?2.35:this.activities?.convoy?(drone?.alive?.215:.476):.718
+      this.effects.burst(target,drone?blast:q.suit==='bash'?.316:wet?.68:1)
+    }
     else this.effects.impact(target,false,4.6)
     if(good){
       this.hitTime=.424
@@ -193,13 +205,21 @@ export class FlightSystems{
     }
     if(this.audio?.enabled){
       const {distance,pan}=this.relative(target)
-      this.audio.boom(distance,pan,wet?'splash':drone?'drone':surface?.kind||'ground')
+      if(graze)this.audio.arm?.('chip',pan)
+      else this.audio.boom(distance,pan,wet?'splash':drone?'drone':surface?.kind||'ground')
     }
     this.lockTimer=0
   }
   advanceShots(dt){
     for(let j=this.active.length-1;j>=0;j--){
       const q=this.active[j],mesh=q.mesh
+      if(q.suit){
+        if(this.suit.advance(q,dt)){
+          if(mesh.parent)mesh.removeFromParent()
+          this.active.splice(j,1)
+        }
+        continue
+      }
       q.age+=dt
       q.dist+=dt*(326+287*smooth(q.age/.351))
       if(q.hit.drone?.alive)q.target.copy(q.hit.drone.mesh.position)
@@ -238,7 +258,10 @@ export class FlightSystems{
   }
   update(dt){
     const p=this.p,c=p.r.camera
-    if(dt<=0)return
+    if(dt<=0){
+      if(p.armored)this.arm().post(0)
+      return
+    }
     this.elapsed+=dt
     this.aim.age+=dt
     this.cooldown=max(0,this.cooldown-dt)
@@ -256,6 +279,7 @@ export class FlightSystems{
     if(this.fireHeld)this.fire(this.repeating,this.repeating)
     if(this.aim.age>2.51&&this.aim.manual&&!this.fireHeld)this.center()
     this.activities?.update(dt)
+    if(p.armored)this.arm().pre(dt)
     if(p.airborne&&this.lockTimer<=0&&(this.aim.manual||this.activities?.drones?.length)){
       this.lockTimer=.074
       const {x,y}=this.aim
@@ -263,16 +287,17 @@ export class FlightSystems{
     }else if(!this.aim.manual&&!this.activities?.drones?.length)this.tracked=null
     this.advanceShots(dt)
     this.damage.update(dt)
+    if(p.armored)this.suit.post(dt)
     // Turbine downwash follows the vehicle over the water and tarmac.
     this.wakeDelay-=dt
-    if(p.airborne&&p.p.y<12.5&&this.wakeDelay<0){
+    if(p.airborne&&p.p.y<12.5&&this.wakeDelay<0&&(!p.armored||this.suit.ground<.343)){
       const wet=seaAt(p.p),distance=p.p.y-(wet?0:4.25)
       if(distance<9){
         const rand=this.effects.rng
         for(let side of [-1,1]){
-          const pt=V(side*2.88,-distance+.356,2.63).applyAxisAngle(up,-p.yaw).add(p.p)
+          const pt=V(side*(p.armored?.44:2.88),-distance+.356,p.armored?.36:2.63).applyAxisAngle(up,-p.yaw).add(p.p)
           const vel=V(side*rand(3.4,6.33),rand(.84,2.64),rand(3.1,6.2)).applyAxisAngle(up,-p.yaw)
-          this.effects.particle(wet?3:2,pt,vel,rand(.81,1.733),.512,(1-distance/9)*.47,2.61)
+          this.effects.particle(wet?3:2,pt,vel,rand(.81,1.733)*(p.armored?.52:1),.512,(1-distance/9)*.47,2.61)
         }
       }
       this.wakeDelay=.071

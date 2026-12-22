@@ -1,0 +1,154 @@
+{
+  "target": "standalone",
+  "runs": [
+    {
+      "viewport": [
+        1440,
+        820
+      ],
+      "touch": false,
+      "actions": [
+        "palm",
+        "beam",
+        "swarm",
+        "guard"
+      ],
+      "water": 1.66,
+      "dash": 507,
+      "modes": [
+        "suit",
+        "rail",
+        "air",
+        "suit"
+      ],
+      "deflection": true,
+      "directArena": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "touch": true,
+      "actions": [
+        "palm",
+        "beam",
+        "swarm",
+        "guard"
+      ],
+      "threeTouches": [
+        137,
+        1509,
+        true
+      ],
+      "modes": [
+        "suit",
+        "rail",
+        "air",
+        "suit"
+      ],
+      "deflection": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "touch": true,
+      "actions": [
+        "palm",
+        "beam",
+        "swarm",
+        "guard"
+      ],
+      "threeTouches": [
+        137,
+        1514,
+        true
+      ],
+      "modes": [
+        "suit",
+        "rail",
+        "air",
+        "suit"
+      ],
+      "deflection": true
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "touch": true,
+      "actions": [
+        "palm",
+        "beam",
+        "swarm",
+        "guard"
+      ],
+      "threeTouches": [
+        137,
+        1509,
+        true
+      ],
+      "modes": [
+        "suit",
+        "rail",
+        "air",
+        "suit"
+      ],
+      "deflection": true
+    },
+    {
+      "viewport": [
+        667,
+        375
+      ],
+      "touch": true,
+      "actions": [
+        "palm",
+        "beam",
+        "swarm",
+        "guard"
+      ],
+      "threeTouches": [
+        137,
+        1508,
+        true
+      ],
+      "modes": [
+        "suit",
+        "rail",
+        "air",
+        "suit"
+      ],
+      "deflection": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "touch": true,
+      "actions": [
+        "palm",
+        "beam",
+        "swarm",
+        "guard"
+      ],
+      "threeTouches": [
+        137,
+        1516,
+        true
+      ],
+      "modes": [
+        "suit",
+        "rail",
+        "air",
+        "suit"
+      ],
+      "deflection": true
+    }
+  ],
+  "engine": "Chrome 159.0.8154.113"
+}

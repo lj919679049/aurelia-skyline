@@ -27,7 +27,7 @@ button {appearance:none;color:inherit;background:none;line-height:1;cursor:point
 button:focus-visible {outline:2px solid #ffcf95;outline-offset:3px}
 button:active {transform:scale(.952)}
 button[disabled] {cursor:default;opacity:.56}
-[hidden],body[data-mode=air] .rail-only,body[data-mode=rail] .air-only {display:none!important}
+[hidden],body:is([data-mode=air],[data-mode=suit]) .rail-only,body[data-mode=rail] .air-only {display:none!important}
 #stage {display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
 #stage:active {cursor:grabbing}
 #hud,#shade,#photo,#flash {position:fixed;inset:0;pointer-events:none}
@@ -235,7 +235,7 @@ body.booted #loading {opacity:0;pointer-events:none}
   #map-heading {display:block;margin-top:12px}
   #map-kinds {flex-direction:column;width:109px;background:none;padding:0;align-items:stretch;margin:14px 0 0}
   #map-kinds button {width:100%;font-size:12px;padding:8px 11px;justify-content:center;background:#b5d5e720}
-  body[data-mode=air] #map-descr {display:none}
+  body:is([data-mode=air],[data-mode=suit]) #map-descr {display:none}
 }
 @media(max-height:355px){.legend {gap:5px;bottom:13px}}
 
@@ -404,13 +404,13 @@ body.touch #radar .fold{height:25px;width:25px;top:auto;left:auto;right:-1px;bot
 body.touch #dashboard{flex-direction:column;align-items:center;gap:1px}
 body.touch #switcher button{padding:0;gap:6px;letter-spacing:.03em;font-size:13px}
 body.touch #switcher{padding:0;align-items:center}
-body.touch[data-mode=air] #dashboard{bottom:calc(var(--bottom) + var(--stick) + 23px);left:var(--left)}
-body.touch[data-mode=air] #instruments{bottom:calc(var(--bottom) + 2 * var(--button) + 36px);right:var(--right)}
+body.touch:is([data-mode=air],[data-mode=suit]) #dashboard{bottom:calc(var(--bottom) + var(--stick) + 23px);left:var(--left)}
+body.touch:is([data-mode=air],[data-mode=suit]) #instruments{bottom:calc(var(--bottom) + 2 * var(--button) + 36px);right:var(--right)}
 body.touch #mini{opacity:.92}
 body.touch #stage{cursor:default}
 body.touch #shade{background:linear-gradient(#06132772,transparent 17%,transparent 76%,#020e1d61)}
-body.touch[data-mode=air][data-view=座舱] #instruments{top:calc(var(--top) + 45px);bottom:auto}
-body.touch[data-mode=air][data-view=座舱] #weapons{bottom:auto;top:0}
+body.touch:is([data-mode=air],[data-mode=suit])[data-view=座舱] #instruments{top:calc(var(--top) + 45px);bottom:auto}
+body.touch:is([data-mode=air],[data-mode=suit])[data-view=座舱] #weapons{bottom:auto;top:0}
 @media(max-width:1150px){
   #tips{gap:8px;font-size:11px}
   #tips span:last-child{display:none}
@@ -516,10 +516,10 @@ body.touch[data-mode=air][data-view=座舱] #weapons{bottom:auto;top:0}
 }
 @media(max-width:580px) and (min-height:480px){
   :root{--radar:clamp(87px,23.9vw,107px);--gauge:clamp(130px,34vw,164px);--stick:112px;--button:55px}
-  body.touch[data-mode=air] #dashboard{bottom:auto;top:calc(var(--top) + 93px)}
-  body.touch[data-mode=air]:not([data-job='']) #dashboard{top:calc(var(--top) + 119px)}
-  body.touch[data-mode=air] #instruments{bottom:auto;top:calc(var(--top) + 93px);right:calc(var(--right) - 6px)}
-  body.touch[data-mode=air]:not([data-job='']) #instruments{top:calc(var(--top) + 115px)}
+  body.touch:is([data-mode=air],[data-mode=suit]) #dashboard{bottom:auto;top:calc(var(--top) + 93px)}
+  body.touch:is([data-mode=air],[data-mode=suit]):not([data-job='']) #dashboard{top:calc(var(--top) + 119px)}
+  body.touch:is([data-mode=air],[data-mode=suit]) #instruments{bottom:auto;top:calc(var(--top) + 93px);right:calc(var(--right) - 6px)}
+  body.touch:is([data-mode=air],[data-mode=suit]):not([data-job='']) #instruments{top:calc(var(--top) + 115px)}
   body.touch[data-mode=rail] #dashboard{bottom:var(--bottom);left:var(--left)}
   #stamp{bottom:calc(var(--bottom) + 176px);width:min(59vw,234px)}
   #feedback,#notice{top:31.4%;max-width:96vw;white-space:normal}
@@ -538,8 +538,8 @@ body.touch[data-mode=air][data-view=座舱] #weapons{bottom:auto;top:0}
 }
 @media(max-height:540px) and (min-width:581px){
   :root{--padding:12px;--stick:clamp(86px,25vh,117px);--button:clamp(43px,12.55vh,53px);--radar:clamp(75px,22vh,113px);--gauge:clamp(117px,32vh,144px);--spacing:7px}
-  body.touch[data-mode=air] #dashboard{bottom:calc(var(--bottom) + var(--stick) + 16px)}
-  body.touch[data-mode=air] #instruments{bottom:auto;top:calc(var(--top) + 40px);right:calc(var(--right) - 5px)}
+  body.touch:is([data-mode=air],[data-mode=suit]) #dashboard{bottom:calc(var(--bottom) + var(--stick) + 16px)}
+  body.touch:is([data-mode=air],[data-mode=suit]) #instruments{bottom:auto;top:calc(var(--top) + 40px);right:calc(var(--right) - 5px)}
   #tracker{padding-top:6px;padding-bottom:6px}
   #instruments #loading-ammo{left:-1.34em;top:100%;font-size:9px}
   #feedback,#notice{top:13%}
@@ -552,8 +552,8 @@ body.touch[data-mode=air][data-view=座舱] #weapons{bottom:auto;top:0}
 }
 @media(max-height:355px){
   :root{--padding:9px;--radar:68px;--stick:82px;--button:41px;--gauge:109px;--spacing:6px}
-  body.touch[data-mode=air] #dashboard{bottom:calc(var(--bottom) + var(--stick) + 9px)}
-  body.touch[data-mode=air] #instruments{bottom:auto;top:calc(var(--top) + 41px);right:var(--right)}
+  body.touch:is([data-mode=air],[data-mode=suit]) #dashboard{bottom:calc(var(--bottom) + var(--stick) + 9px)}
+  body.touch:is([data-mode=air],[data-mode=suit]) #instruments{bottom:auto;top:calc(var(--top) + 41px);right:var(--right)}
   #mission{top:calc(var(--top) + 32px)}
   #weapons{font-size:9px}
   .units{font-size:7px}
@@ -747,3 +747,186 @@ body.touch[data-job=convoy] #fire{right:var(--right);bottom:var(--bottom)}
   body.touch #pulse span{min-height:39px}
 }
 body[data-job=convoy] #aim #target-info{white-space:nowrap}
+/* K-09. Project a compact bank of four actions along the bottom safe area. */
+body:not([data-mode=suit]) .suit-only,body[data-mode=suit] #to-suit,
+body[data-mode=air] .return-air,body[data-mode=suit] #weapons,body[data-mode=suit] #tips{display:none!important}
+body[data-mode=suit]{--ion:#7bf7ff}
+#switcher #to-suit svg{width:24px;height:24px;color:#77faff;stroke-width:2.15}
+#switcher button{min-height:29px}
+body:not(.touch) #switcher{padding-left:3px}
+body:not(.touch) #radar .fold{top:11%}
+body[data-mode=suit] #hit-report{top:58%;background:linear-gradient(90deg,#04152200,#04152280 22%,#04152270 76%,transparent);padding:3px 16px}
+body[data-mode=suit] #aim svg{width:31px;height:31px;left:-15.5px;top:-15.5px}
+body[data-mode=suit] #aim:not(.manual):not(.hit):not(.locked){opacity:.74}
+body[data-mode=suit] #aim.locked{color:var(--ion)}
+body[data-mode=suit] #pulse{display:none}
+body[data-mode=suit].touch #touchpilot #fire{color:#deffff;background:#005583dc;box-shadow:inset 0 0 0 3px #26deff22,0 0 0 1.6px #07233b6e;border-color:#7af9ff}
+body[data-mode=suit].touch #touchpilot #fire.on{color:#00172e;background:#91ffff}
+body[data-mode=suit] #instruments{height:var(--gauge)}
+#arsenal{--accent:#77faff;position:absolute;bottom:calc(var(--bottom) - 2px);left:50%;transform:translateX(-50%);width:clamp(320px,28.2vw,432px);max-width:calc(100vw - 2 * var(--padding))}
+#skills{display:flex;align-items:center;gap:4px;justify-content:center}
+#skills button{display:flex;position:relative;align-items:center;justify-content:center;gap:4px;height:47px;font-size:13px;font-weight:700;flex:1;min-width:0;touch-action:none;isolation:isolate;line-height:1.2}
+#skills button::before{content:'';position:absolute;inset:0;z-index:-1;transform:skew(-10deg);background:linear-gradient(0deg,#061d31e3,#0a1e30bd 73%,#061626b3);border-top:1px solid #b2e5ff7a;border-left:1px solid #bbebff45}
+#skills i{position:relative;display:grid;place-items:center;width:32%;height:100%;flex-shrink:0}
+#skills svg{width:100%;height:100%;color:var(--accent);stroke-width:2.05}
+#skills button span{letter-spacing:.04em;white-space:nowrap}
+#skills button b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:italic 800 15px Arial,'PingFang SC',sans-serif;letter-spacing:-.02em}
+#skills b:not(:empty)+span{opacity:.8}
+#skills i:has(b:not(:empty)) svg{opacity:.18}
+#skills kbd{background:#152b39b3;font-size:10px;position:absolute;top:-9px;right:3px;height:16px;min-width:15px;border:1px solid #e4f6febf;letter-spacing:0}
+#skills em{position:absolute;bottom:0;left:-3px;width:calc(100% - 2px);height:2px;background:var(--accent);box-shadow:0 -1px 7px #00fcff7d;transform-origin:left}
+#skills .delay span,#skills .delay kbd{opacity:.72}
+#skills .delay svg{opacity:.21}
+#skills .delay::before{background:linear-gradient(0deg,#122537b0,#031522b0)}
+#skills .dry{--accent:#ffc453;color:#ffecbd}
+#skills .hot{--accent:#041831;color:#062038;text-shadow:none}
+#skills .hot b{font-size:13px}
+#skills .hot i{width:34%}
+#skills .hot svg{filter:none}
+#skills .hot em{background:white}
+#skills .hot:before{background:linear-gradient(115deg,#56deff,#adfffa);box-shadow:0 0 16px #1adfff45}
+#cell{display:flex;align-items:center;gap:6px;height:19px;font:bold italic 13px Arial,sans-serif;color:var(--accent);padding:0 7px 0 3px;background:linear-gradient(100deg,transparent,#02152575 6%,#0215258c 87%,transparent)}
+#cell svg{width:17px;height:17px}
+#cell div{background:#071b2fc9;transform:skew(-22deg);width:100%;height:6px;border-bottom:1px solid #0c3a3aaa;mask-image:repeating-linear-gradient(90deg,black 0 calc(10% - 2px),transparent calc(10% - 2px) 10%)}
+#cell i{display:block;width:100%;height:100%;background:var(--accent);transform-origin:left}
+#cell.low{--accent:#ff9c54}
+#cell b{min-width:24px;text-align:center}
+#lock-marks>i{width:44px;height:44px;position:absolute;left:-22px;top:-22px;border:2px solid #ffce43;clip-path:polygon(0 0,33% 0,33% 13%,67% 13%,67% 0,100% 0,100% 34%,89% 34%,89% 66%,100% 66%,100% 100%,66% 100%,66% 87%,34% 87%,34% 100%,0 100%,0 66%,11% 66%,11% 34%,0 34%);filter:drop-shadow(0 0 3px #281900)}
+#lock-marks>i>b{position:absolute;left:4px;top:3px;color:#ffe186;font:bold italic 11px Arial}
+#flux-reticle{position:absolute;left:-35px;top:-35px;width:70px;height:70px;color:var(--ion)}
+#flux-reticle svg{width:100%;height:100%;transform:rotate(-90deg)}
+#flux-reticle circle:first-child{stroke:#081827a6;stroke-width:4}
+#flux-reticle #flux-charge{stroke-width:4}
+#flux-reticle span{position:absolute;top:0;left:100%;font-size:12px;letter-spacing:.06em;font-weight:800;white-space:nowrap}
+#visor{position:absolute;inset:0;box-shadow:inset 0 0 7vmin 1vmin #062e506b;pointer-events:none;color:var(--ion)}
+body:not([data-view=面罩]) #visor{display:none}
+#visor.field{box-shadow:inset 0 0 12vmin 3vmin #29fced77}
+#visor i{height:9vmin;width:9vmin;position:absolute;border-style:solid;border-width:1px 0 0 1px;opacity:.61}
+#visor i:nth-child(1){left:23%;top:22%}
+#visor i:nth-child(2){right:23%;top:22%;transform:scaleX(-1)}
+#visor i:nth-child(3){left:23%;bottom:22%;transform:scaleY(-1)}
+#visor i:nth-child(4){right:23%;bottom:22%;transform:scale(-1)}
+#visor span{font:bold 11px Arial,sans-serif;letter-spacing:.12em;position:absolute;left:50%;top:14%;white-space:nowrap;transform:translateX(-50%)}
+@media(hover:hover){#skills button:hover:before{box-shadow:inset 0 0 0 2px var(--ion)}}
+body.touch #arsenal{width:232px}
+body.touch #skills button[data-skill=palm]{display:none}
+body.touch #skills button{font-size:12px;gap:4px;height:48px}
+body.touch #skills button b{font-size:12px}
+body.touch #switcher button{height:31px}
+body.touch #switcher #to-suit svg{width:20px;height:20px}
+@media(max-height:465px) and (min-width:581px){
+  body.touch #switcher button{height:28px;font-size:11px}
+  body.touch #switcher svg{height:17px;width:17px}
+  body.touch #arsenal{width:204px}
+  body.touch #skills button{font-size:11px;height:40px}
+  body.touch #cell{height:15px;font-size:11px}
+  body.touch #cell svg{width:12px;height:13px}
+  body.touch[data-mode=suit] #hit-report{top:61%}
+  body.touch[data-mode=suit] #dashboard,body.touch[data-mode=air] #dashboard{bottom:calc(var(--bottom) + var(--stick) + 5px)}
+  body.touch[data-job=convoy] #dashboard{bottom:calc(var(--bottom) + 32px)}
+}
+@media(max-width:960px) and (min-height:451px){body:not(.touch) #arsenal{width:277px}}
+@media(max-width:854px){body:not(.touch) #arsenal{width:244px}body:not(.touch) #skills button{font-size:11px}}
+@media(max-width:580px){
+  body.touch #arsenal{bottom:calc(var(--bottom) + var(--stick) + 13px);width:min(218px,65vw)}
+  body.touch #skills button{font-size:12px;height:47px;gap:3px}
+  body.touch #cell{height:16px;font-size:11px}
+  body.touch[data-job=convoy] #arsenal{bottom:var(--bottom);left:var(--left);transform:none;width:min(222px,63vw)}
+  body.touch[data-mode=suit] #hit-report{top:61.4%}
+  body:not(.touch) #arsenal{bottom:calc(var(--bottom) + 165px)}
+}
+@media(max-width:381px) and (min-height:480px){
+  body.touch #skills button{height:40px;font-size:11px}
+  body.touch #switcher button{height:27px;font-size:11px}
+}
+/* K-09 duel. Corners track the rendered silhouette, not a fixed grid. */
+.bogey:not(.duel)>*{display:none}
+.bogey.duel{--mark:#ff8760;--half:calc(var(--span) * .5);--y:calc(var(--span) * .33);--stroke:2px}
+.bogey.duel.main{--mark:#ffac44;--y:calc(var(--span) * .282)}
+.bogey.duel.warded{--mark:#e4b9ff}
+.bogey.duel.danger{--mark:#ff582d}
+.bogey.duel:before,.bogey.duel:after{
+  left:calc(0px - var(--half));top:calc(0px - var(--y));width:var(--span);height:calc(var(--y) * 2);
+  border:var(--stroke) solid var(--mark);box-sizing:border-box;background:none;box-shadow:none;
+  clip-path:polygon(0 0,24% 0,24% 40%,76% 40%,76% 0,100% 0,100% 31%,66% 31%,66% 69%,100% 69%,100% 100%,76% 100%,76% 66%,24% 66%,24% 100%,0 100%,0 69%,24% 69%,24% 31%,0 31%);
+}
+.bogey.duel:before{border-width:3px;border-color:#3f1222b3;box-shadow:none}
+.bogey.duel.danger:not(.reserved):before,.bogey.duel.danger:not(.reserved):after{box-shadow:none;background:none}
+.bogey.duel>span,.bogey.duel>i{position:absolute;left:0;bottom:calc(var(--y) + 10px);transform:translateX(-50%);font-size:12px;font-weight:700;letter-spacing:.073em;white-space:nowrap;text-shadow:0 1px 3px #040819,0 0 6px #030918,0 0 12px #0d152b}
+.bogey.duel>i{background:#180918b0;width:max(33px,calc(var(--span) * .924));height:4px;bottom:calc(var(--y) + 4px);box-shadow:0 0 0 1px #2a1426b0}
+.bogey.duel>i b{display:block;height:100%;width:100%;background:var(--mark);transform-origin:left}
+#hull-flash{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 52%,transparent 46%,#eb2c042b 74%,#fa3c159e)}
+#incoming{display:flex;gap:8px;align-items:center;position:absolute;left:50%;top:71%;width:max-content;transform:translate(-50%,-50%);background:linear-gradient(90deg,#43120e00,#64140ae0 19%,#64140ae0 81%,#43120e00);padding:5px 32px;font-size:14px;font-style:italic;letter-spacing:.064em}
+#incoming svg{width:19px;height:19px;color:#ffbf74;stroke-width:2.4}
+#incoming.parry{background:linear-gradient(90deg,transparent,#023f5cdb 19%,#043f53e0 81%,transparent)}
+#incoming.parry svg{color:#84f9ff}
+body[data-job=arena] #feedback{top:14.4%}
+body[data-job=arena] #hit-report{top:63.7%}
+body[data-job=arena] #notice{top:80%}
+.job[data-start=arena]:not(.playing){border-color:#74f2ff;background:linear-gradient(102deg,#0385ae59,#54d3ff18)}
+.job[data-start=arena] .job-mark svg{color:#95faff}
+@media(min-width:680px) and (min-height:551px) and (max-height:875px){
+  .job{padding:9px 12px}
+  .job+.job{margin-top:4px}
+  #paint-title{margin-top:13px}
+}
+@media(max-width:650px),(max-height:450px){
+  #incoming{font-size:12px;gap:5px;padding:4px 22px}
+  #incoming svg{width:15px;height:15px}
+  .bogey.duel>span{font-size:10px}
+  .bogey.duel>i{height:3px}
+  body[data-job=arena] #hit-report{font-size:11px}
+}
+@media(max-width:575px) and (orientation:portrait){
+  body.touch[data-job=arena] #dashboard,body.touch[data-job=arena] #instruments{display:none}
+  body.touch[data-job=arena] #incoming{top:69%;font-size:13px}
+  body.touch[data-job=arena] #feedback{top:21%}
+  body.touch[data-job=arena] #notice{top:24%}
+}
+@media(max-height:450px) and (orientation:landscape){
+  body[data-job=arena] #feedback{top:16.9%;font-size:12px}
+  body[data-job=arena] #notice{top:18%}
+  body[data-job=arena] #hit-report{top:61.4%}
+  #incoming{top:72%}
+}
+#deploy{display:flex;align-items:center;gap:13px;position:absolute;left:11%;top:54%;line-height:1.1;letter-spacing:.1em;padding:8px 26px 9px 17px;border-left:3px solid var(--ion);background:linear-gradient(90deg,#031929bb,#03192970 72%,transparent);transform:skew(-7deg)}
+#deploy svg{width:35px;height:35px;color:var(--ion)}
+#deploy strong{font-size:31px;letter-spacing:.16em}
+#deploy span{font:italic 700 18px Arial;color:var(--ion)}
+body[data-view=展翼] #notice{top:76%}
+body[data-view=面罩] #notice{top:17.7%}
+@media(max-width:997px){
+  #deploy{left:4%;top:46%;gap:7px;padding:7px 16px 7px 10px}
+  #deploy svg{width:24px;height:24px}
+  #deploy strong{font-size:22px}
+  #deploy span{font-size:15px}
+}
+@media(max-width:660px) and (orientation:portrait){
+  #deploy{top:70.8%;left:50%;transform:translate(-50%,-50%) skew(-7deg);gap:9px;padding:5px 21px;border:none;background:linear-gradient(90deg,transparent,#001731d8 22%,#001731c7 78%,transparent)}
+  #deploy strong{font-size:20px;white-space:nowrap}
+  #deploy span{white-space:nowrap}
+  body[data-view=展翼] #notice{top:70%}
+  body[data-view=面罩] #notice{top:32%}
+}
+@media(max-height:465px) and (orientation:landscape){
+  #deploy{top:52%;left:13%}
+}
+body[data-mode=suit]:has(#deploy:not([hidden])) :is(#dashboard,#arsenal,#instruments,#touchpilot,#challenge,#direction){opacity:0}
+body[data-mode=suit] :is(#dashboard,#arsenal,#instruments,#touchpilot,#challenge,#direction){transition:opacity .22s}
+body[data-mode=suit] #deploy{pointer-events:none}
+@media(max-width:575px) and (orientation:portrait){
+  #deploy{top:79%}
+  body.touch[data-mode=suit][data-view=展翼] #notice{top:32%}
+  body.touch[data-mode=suit][data-job=arena] #feedback{top:15.8%;left:auto;right:4%;transform:none;padding:4px 9px;font-size:11px}
+}
+@media(max-width:575px) and (max-height:718px){
+  body.touch[data-mode=suit]:not([data-job=convoy]) #arsenal{bottom:calc(var(--bottom) + var(--stick) + 4px)}
+  body.touch[data-mode=suit] #skills button{height:41px}
+  body.touch[data-mode=suit] #instruments{--gauge:107px}
+  body.touch[data-mode=suit] #switcher{gap:0}
+  body.touch[data-mode=suit] #switcher button{height:24px;min-height:24px;font-size:11px}
+  body.touch[data-mode=suit] #switcher button svg{height:15px;width:15px}
+  body.touch[data-mode=suit] #radar{--radar:67px}
+  body.touch[data-mode=suit][data-job=arena] #incoming{top:62.5%}
+  body.touch[data-mode=suit][data-job=arena] #hit-report{top:52%}
+}

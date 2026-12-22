@@ -1,0 +1,265 @@
+{
+  "rig": {
+    "parts": 53,
+    "triangles": 42954,
+    "thrusters": 6,
+    "views": 4
+  },
+  "free": [
+    {
+      "fps": 12,
+      "aspect": 0.37,
+      "tapDuration": 0.6485730337078651,
+      "heldDuration": 1.347,
+      "salvo": 6,
+      "metresPerSecond": 142.7,
+      "water": 1.66,
+      "grounded": 5.374
+    },
+    {
+      "fps": 24,
+      "aspect": 0.462,
+      "tapDuration": 0.648573033707865,
+      "heldDuration": 1.347,
+      "salvo": 6,
+      "metresPerSecond": 142.7,
+      "water": 1.66,
+      "grounded": 5.374
+    },
+    {
+      "fps": 30,
+      "aspect": 1.78,
+      "tapDuration": 0.6485730337078651,
+      "heldDuration": 1.347,
+      "salvo": 6,
+      "metresPerSecond": 143,
+      "water": 1.66,
+      "grounded": 5.374
+    },
+    {
+      "fps": 60,
+      "aspect": 2.17,
+      "tapDuration": 0.6350898876404497,
+      "heldDuration": 1.347,
+      "salvo": 6,
+      "metresPerSecond": 143,
+      "water": 1.66,
+      "grounded": 5.374
+    },
+    {
+      "fps": 90,
+      "aspect": 1,
+      "tapDuration": 0.6305955056179773,
+      "heldDuration": 1.347,
+      "salvo": 6,
+      "metresPerSecond": 143,
+      "water": 1.66,
+      "grounded": 5.374
+    }
+  ],
+  "impact": [
+    {
+      "fps": 12,
+      "label": "dive",
+      "shield": false,
+      "hits": 0
+    },
+    {
+      "fps": 12,
+      "label": "dive",
+      "shield": true,
+      "hits": 1
+    },
+    {
+      "fps": 30,
+      "label": "dive",
+      "shield": false,
+      "hits": 0
+    },
+    {
+      "fps": 30,
+      "label": "dive",
+      "shield": true,
+      "hits": 1
+    },
+    {
+      "fps": 60,
+      "label": "dive",
+      "shield": false,
+      "hits": 0
+    },
+    {
+      "fps": 60,
+      "label": "dive",
+      "shield": true,
+      "hits": 1
+    },
+    {
+      "fps": 12,
+      "label": "dash",
+      "shield": false,
+      "hits": 0
+    },
+    {
+      "fps": 12,
+      "label": "dash",
+      "shield": true,
+      "hits": 1
+    },
+    {
+      "fps": 30,
+      "label": "dash",
+      "shield": false,
+      "hits": 0
+    },
+    {
+      "fps": 30,
+      "label": "dash",
+      "shield": true,
+      "hits": 1
+    },
+    {
+      "fps": 60,
+      "label": "dash",
+      "shield": false,
+      "hits": 0
+    },
+    {
+      "fps": 60,
+      "label": "dash",
+      "shield": true,
+      "hits": 1
+    },
+    {
+      "fps": 12,
+      "label": "protected",
+      "shield": false,
+      "hits": 0
+    },
+    {
+      "fps": 12,
+      "label": "protected",
+      "shield": true,
+      "hits": 0
+    },
+    {
+      "fps": 30,
+      "label": "protected",
+      "shield": false,
+      "hits": 0
+    },
+    {
+      "fps": 30,
+      "label": "protected",
+      "shield": true,
+      "hits": 0
+    },
+    {
+      "fps": 60,
+      "label": "protected",
+      "shield": false,
+      "hits": 0
+    },
+    {
+      "fps": 60,
+      "label": "protected",
+      "shield": true,
+      "hits": 0
+    }
+  ],
+  "duels": [
+    {
+      "fps": 12,
+      "aspect": 0.37,
+      "seconds": 28.58,
+      "health": 100,
+      "evaded": 8,
+      "reflections": 5,
+      "kills": 10,
+      "points": 500,
+      "rank": "S",
+      "maxX": 0.824,
+      "maxY": 0.632
+    },
+    {
+      "fps": 24,
+      "aspect": 0.462,
+      "seconds": 28.54,
+      "health": 100,
+      "evaded": 8,
+      "reflections": 5,
+      "kills": 10,
+      "points": 500,
+      "rank": "S",
+      "maxX": 0.775,
+      "maxY": 0.624
+    },
+    {
+      "fps": 30,
+      "aspect": 1.78,
+      "seconds": 28.2,
+      "health": 100,
+      "evaded": 7,
+      "reflections": 6,
+      "kills": 10,
+      "points": 500,
+      "rank": "S",
+      "maxX": 0.588,
+      "maxY": 0.558
+    },
+    {
+      "fps": 60,
+      "aspect": 2.17,
+      "seconds": 22.3,
+      "health": 100,
+      "evaded": 5,
+      "reflections": 4,
+      "kills": 10,
+      "points": 500,
+      "rank": "S",
+      "maxX": 0.414,
+      "maxY": 0.557
+    },
+    {
+      "fps": 90,
+      "aspect": 1,
+      "seconds": 23.81,
+      "health": 100,
+      "evaded": 6,
+      "reflections": 4,
+      "kills": 10,
+      "points": 500,
+      "rank": "S",
+      "maxX": 0.628,
+      "maxY": 0.576
+    }
+  ],
+  "legacy": [
+    {
+      "id": "intercept",
+      "rank": "S",
+      "value": 4.46
+    },
+    {
+      "id": "clear",
+      "rank": "S",
+      "value": 3.33
+    },
+    {
+      "id": "convoy",
+      "rank": "S",
+      "value": 500
+    },
+    {
+      "id": "race",
+      "rank": "S",
+      "value": 21.9
+    },
+    {
+      "id": "carry",
+      "rank": "S",
+      "value": 21.56
+    }
+  ],
+  "switches": 100
+}

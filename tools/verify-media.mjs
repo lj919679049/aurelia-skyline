@@ -9,7 +9,7 @@ const root=fileURLToPath(new URL('..',import.meta.url))
 const source=resolve(process.argv[2]||join(root,'preview'))
 const report={}
 for(const [name,width,height,duration,chapters] of [
-  ['飞行与挑战',1920,1080,56,10],['实机演示',1920,1080,68,17],['竖屏漫游',1080,1920,42,11]]){
+  ['白隼战甲',1920,1080,56,10],['飞行与挑战',1920,1080,56,10],['实机演示',1920,1080,68,17],['竖屏漫游',1080,1920,42,11]]){
   const file='弦月湾-'+name+'.mp4',input=join(source,file)
   const meta=JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-show_format','-show_chapters','-of','json',input],{encoding:'utf8'}))
   const v=meta.streams.find(q=>q.codec_type==='video'),a=meta.streams.find(q=>q.codec_type==='audio')

@@ -1,3 +1,4 @@
+import {SuitArena} from './suit-arena.js'
 import {Convoy} from './convoy.js'
 import {V,PI,TAU,cos,sin,abs,hypot,max,min,range,smooth,rad,mod,clamp} from './math.js'
 import {objective} from './objectives.js'
@@ -10,9 +11,10 @@ export const challenges=[
   {id:'carry',name:'水上速递',icon:'parcel',text:'沿河飞往三座浮台。在台面上方降到 12 米以内，刹停 1 秒。',gold:44,silver:72,total:3,unit:'浮台',paint:'极光绿'},
   {id:'clear',name:'拆解演练',icon:'crash',text:'点标记拆除桥梁与高楼，补射残部。也可长按开火自动锁定。',gold:6.5,silver:17,total:3,unit:'目标',paint:'暮光紫'},
   {id:'stamps',name:'六站集章',icon:'stamp',text:'列车进入站台时盖章，每站一次。越靠近站台中心，得分越高。',gold:530,silver:385,total:6,unit:'车站',paint:'霜月银'},
-  {id:'convoy',name:'云海护航',icon:'shield',text:'自动伴飞。击落五波来袭机，重型机需两发。脉冲可清除近敌。',gold:480,silver:365,total:5,unit:'波',paint:'苍穹黑'}
+  {id:'convoy',name:'云海护航',icon:'shield',text:'自动伴飞。击落五波来袭机，重型机需两发。脉冲可清除近敌。',gold:480,silver:365,total:5,unit:'波',paint:'苍穹黑'},
+  {id:'arena',name:'天幕交锋',icon:'suit',text:'驾驶白隼战甲抵御三波敌机。横移闪避，开盾反弹，击破蚀星。',gold:480,silver:400,total:3,unit:'波',paint:'潮汐青'}
 ]
-export const timed=a=>a?.id!=='stamps'&&a?.id!=='convoy'
+export const timed=a=>a?.id!=='stamps'&&a?.id!=='convoy'&&a?.id!=='arena'
 export const timeText=value=>{
   let m=Math.floor(value*100+.0001)
   const pad=v=>String(v).padStart(2,'0')
@@ -34,7 +36,8 @@ const paintCodes=[
   [0x18e1a8,0x36fbd2,0x1b9c91,0x152630,0xe9fbf4],
   [0x814fff,0xce66f9,0x4623d5,0x241544,0xffbda3],
   [0xe1ebed,0xffffff,0x7b8d9e,0x333547,0x182431],
-  [0x132333,0x203449,0x041322,0x329eaf,0x85fff1]
+  [0x132333,0x203449,0x041322,0x329eaf,0x85fff1],
+  [0x11838f,0x0ad7cc,0x015068,0x001b34,0xbaffef]
 ]
 export const colors=paintCodes.map(arr=>'#'+arr[1].toString(16).padStart(6,'0'))
 export class Activities{
@@ -44,6 +47,7 @@ export class Activities{
     this.w=flight.w
     this.job=null
     this.convoy=null
+    this.arena=null
     this.meshes=[]
     this.drones=[]
     this.targets=[]
@@ -69,6 +73,7 @@ export class Activities{
   canPaint(i){return i===0||!!this.records[challenges[i-1]?.id]}
   paint(n){
     if(!this.canPaint(n))return
+    this.p.suit?.paint(n)
     this.palette=n
     const src=paintCodes[0],hues=paintCodes[n]
     for(const item of [this.w.ship.body,this.w.cockpit?.wings]){
@@ -88,7 +93,7 @@ export class Activities{
     this.save()
   }
   get id(){return this.job?.id}
-  get defending(){return this.id==='intercept'||this.id==='convoy'}
+  get defending(){return this.id==='intercept'||this.id==='convoy'||this.id==='arena'}
   get next(){return this.targets[this.count]}
   get point(){
     if(!this.job||this.results)return null
@@ -109,6 +114,7 @@ export class Activities{
     if(!this.job)return
     this.convoy?.dispose()
     this.convoy=null
+    this.arena=null
     this.release()
     this.s.clear()
     this.job=null;this.results=null;this.message=null
@@ -122,7 +128,7 @@ export class Activities{
     const p=this.p
     this.s.damage.reset()
     this.s.clear()
-    p.switch(id==='stamps'?'rail':'air')
+    p.switch(id==='stamps'?'rail':id==='arena'||p.armored?'suit':'air')
     p.landscape=false
     p.wasActive=true
     this.job=job
@@ -139,6 +145,7 @@ export class Activities{
     }else{
       p.place(0)
       p.spot=-1
+      if(id==='arena')this.arena=new SuitArena(this)
       if(id==='convoy'){
         p.place(24)
         p.update(0)
@@ -266,7 +273,7 @@ export class Activities{
   nearestDrone(){
     let d=1e10,chosen
     for(const q of this.drones){
-      if(!q.alive)continue
+      if(!q.alive||q.warded)continue
       const l=q.mesh.position.distanceToSquared(this.p.p)
       if(l<d){chosen=q;d=l}
     }
@@ -279,7 +286,9 @@ export class Activities{
     const cam=this.p.r.camera,o=cam.position
     let best=Infinity,hit=null
     for(const q of this.drones){
-      if(!q.alive||this.s.active.some(s=>s.hit.drone===q))continue
+      if(!q.alive||auto&&q.warded)continue
+      if(!this.arena&&(this.s.active.some(s=>s.hit.drone===q)||this.s.suit?.pending.some(s=>s.hit.drone===q)))continue
+      if(this.arena&&auto&&q.hp<=this.arena.reserved(q))continue
       const pt=q.mesh.position,d=pt.distanceTo(o)
       projected.copy(pt).project(cam)
       const uv=projected
@@ -287,8 +296,8 @@ export class Activities{
       const r=hypot((uv.x+1-2*x)*cam.aspect,1-2*y-uv.y)
       // A formation can span most of the view. In escort mode a held
       // trigger should still acquire the first pair at maximum separation.
-      if(this.convoy&&auto&&(abs(uv.x)>1.015||abs(uv.y)>1.015))continue
-      const reach=auto?(this.convoy?1.57:.896):max(.083,22.19/d)
+      if((this.convoy||this.arena)&&auto&&(abs(uv.x)>1.015||abs(uv.y)>1.015))continue
+      const reach=auto?(this.convoy||this.arena?1.89:.896):max(.083,(q.boss?34.5:22.19)/d)
       const cost=this.convoy&&auto?q.eta+r*.112:r
       if(r>reach||cost>best)continue
       ray.copy(pt).sub(o).normalize()
@@ -298,8 +307,9 @@ export class Activities{
     }
     return hit
   }
-  strikeDrone(d){
+  strikeDrone(d,kind){
     if(this.results||!this.defending||!d.alive||!this.drones.includes(d))return false
+    if(this.arena)return this.arena.down(d,kind)
     if(this.convoy)return this.convoy.down(d)
     d.alive=d.mesh.visible=false
     this.count++
@@ -313,7 +323,7 @@ export class Activities{
     if(this.id!=='clear'||this.results)return null
     const c=this.p.r.camera,o=c.position
     const {body,point}=this.next
-    if(this.s.active.some(q=>q.hit.body===body))return false
+    if(this.s.active.some(q=>q.hit.body===body)||this.s.suit?.pending.some(q=>q.hit.body===body))return false
     const pos=projected.copy(point).project(c)
     if(pos.z>1||abs(pos.x)>1.36||abs(pos.y)>1.11)return null
     const variants=body.kind==='bridge'?[[0,0],[0,-.55],[0,-.94],[0,-.38],[-15,-.34],[12,-.4]]:[[0,0],[-26,0],[26,0],[0,-11],[-37,0],[37,0],[0,.6]]
@@ -369,6 +379,7 @@ export class Activities{
       return
     }
     if(this.standby){
+      if(this.arena&&!this.s.fired){this.arena.update(0);return}
       if(this.convoy&&!this.s.fired){this.convoy.update(0);return}
       if(this.p.speed<.1&&!this.s.fired&&abs(this.p.spin)<.01)return
       this.standby=false
@@ -378,7 +389,8 @@ export class Activities{
       this.message.time-=dt
       if(this.message.time<=0)this.message=null
     }
-    if(this.convoy)this.convoy.update(dt)
+    if(this.arena)this.arena.update(dt)
+    else if(this.convoy)this.convoy.update(dt)
     else if(this.id==='race')this.race(dt)
     else if(this.id==='intercept'){
       this.flyDrones()

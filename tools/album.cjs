@@ -21,11 +21,11 @@ async function run(){
    assert.equal(await title(),'棕榈水岸')
    await p.keyboard.press('ArrowRight')
    assert.equal(await title(),'新版驾驶界面')
-   assert.equal(await p.locator('li button').count(),32)
-   const count=width>1200?32:8
+   assert.equal(await p.locator('li button').count(),40)
+   const count=width>1200?40:10
    let sizes=[]
    for(let i=0;i<count;i++){
-     const j=width>1200?i:[0,1,12,14,19,23,29,31][i]
+     const j=width>1200?i:[0,1,12,14,19,23,29,32,38,39][i]
      await p.locator('li button').nth(j).evaluate(el=>el.click())
      const box=await p.locator('#image').evaluate(async image=>{
        await image.decode()
@@ -33,6 +33,8 @@ async function run(){
        return [image.naturalWidth,image.naturalHeight,document.body.scrollWidth,document.body.scrollHeight,h.getBoundingClientRect().bottom]
      })
      assert(box[0]>1000&&box[1]>760&&box[2]<=width&&box[3]<=height&&box[4]<height,JSON.stringify({j,width,height,box}))
+     const game=pathToFileURL(join(root,'弦月湾-天空之城.html')).href
+     assert.equal(await p.locator('header a').evaluate(el=>el.href),game+(j===38?'?arena':j>=32?'?suit':''))
      sizes.push(box.slice(0,2))
      if(process.env.SHOTS&&[0,12,14,23].includes(j)){
        mkdirSync(process.env.SHOTS,{recursive:true})
@@ -42,8 +44,8 @@ async function run(){
    await p.locator('#next').click()
    assert.equal(await title(),'海湾起航')
    await p.locator('#prev').click()
-   assert.equal(await title(),'滨海夜行')
-   assert.equal(await p.locator('header a').evaluate(el=>el.href),pathToFileURL(join(root,'弦月湾-天空之城.html')).href)
+   assert.equal(await title(),'月下展翼')
+   assert.equal(await p.locator('header a').evaluate(el=>el.href),pathToFileURL(join(root,'弦月湾-天空之城.html')).href+'?suit')
    console.log(width,height,sizes.length,errors.length)
    await p.close()
   }

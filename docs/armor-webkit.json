@@ -1,0 +1,69 @@
+{
+  "target": "standalone",
+  "runs": [
+    {
+      "viewport": [
+        1440,
+        820
+      ],
+      "touch": false,
+      "actions": [
+        "palm",
+        "beam",
+        "swarm",
+        "guard"
+      ],
+      "water": 1.66,
+      "dash": 507,
+      "modes": [
+        "suit",
+        "rail",
+        "air",
+        "suit"
+      ],
+      "deflection": true,
+      "directArena": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "touch": true,
+      "actions": [
+        "palm",
+        "beam",
+        "swarm",
+        "guard"
+      ],
+      "modes": [
+        "suit",
+        "rail",
+        "air",
+        "suit"
+      ],
+      "deflection": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "touch": true,
+      "actions": [
+        "palm",
+        "beam",
+        "swarm",
+        "guard"
+      ],
+      "modes": [
+        "suit",
+        "rail",
+        "air",
+        "suit"
+      ],
+      "deflection": true
+    }
+  ],
+  "engine": "WebKit 26.5"
+}

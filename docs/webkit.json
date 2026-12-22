@@ -2,7 +2,7 @@
   "target": "single file, offline",
   "engine": "Playwright WebKit 26.5",
   "challenges": {
-    "minAltitude": 2.4863746966567093,
+    "minAltitude": 2.4858061821474977,
     "convoy": [
       2,
       1,
@@ -20,7 +20,7 @@
     "tower": {
       "id": 181,
       "name": "曜金中心",
-      "top": 138.92560708079102,
+      "top": 138.91539531886588,
       "pieces": 32,
       "kind": "building",
       "gone": false
@@ -39,11 +39,11 @@
     "special": 8,
     "escortDistance": 204.9,
     "move": [
-      4.5,
-      124.09,
-      1519.97,
-      0.74,
-      58.19
+      5.08,
+      125.11,
+      1518.7,
+      0.78,
+      59.17
     ],
     "photo": [
       2880,

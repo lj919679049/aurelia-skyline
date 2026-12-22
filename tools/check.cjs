@@ -207,7 +207,7 @@ async function desktop(browser){
   await optionalShot(p,'split')
   await key('y')
   await key('g')
-  assert.equal(await p.locator('[data-start]').count(),6)
+  assert.equal(await p.locator('[data-start]').count(),7)
   await p.locator('[data-start=race]').click()
   await p.keyboard.down('Shift')
   await p.waitForFunction(()=>ui.activities.count>=1,null,{timeout:7000})

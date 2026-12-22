@@ -41,12 +41,13 @@ for(const [i,sp] of lanes.entries()){
 }
 for(const [aspect,auto] of [[1.78,false],[.46,true]]){
   r.camera.aspect=aspect
+  p.switch('air')
   for(const job of challenges){
     a.start(job.id)
     let finished=0,blocked=0
     const course=[]
     for(let i=0;i<3500&&!a.results;i++){
-      if(auto&&(a.defending||job.id==='clear')){
+      if(auto&&!a.arena&&(a.defending||job.id==='clear')){
         sys.fire()
         if(a.convoy&&a.drones.some(d=>d.alive&&d.eta<1.8))a.convoy.activate()
         p.update(dt)
@@ -65,6 +66,7 @@ for(const [aspect,auto] of [[1.78,false],[.46,true]]){
     assert.equal(blocked,0,'Camera obstruction in '+job.id)
     assert.equal(a.count,job.total)
     assert(a.results.value>0)
+    if(a.arena){assert.equal(a.arena.kills,10);assert(a.arena.health>0);assert.equal(a.points,400+a.arena.health)}
     if(a.convoy){assert(a.convoy.shield>0);assert.equal(a.points,a.convoy.kills*25+a.convoy.shield)}
     if(!auto)assert.equal(a.results.rank,'S',job.id)
     const z={id:job.id,aspect,auto,course,rank:a.results.rank,score:a.results.value,shots:sys.fired,confirmed:sys.confirmed}

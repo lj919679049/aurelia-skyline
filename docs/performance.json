@@ -1,5 +1,5 @@
 {
-  "browser": "159.0.8154.108",
+  "browser": "159.0.8154.113",
   "viewport": [
     1440,
     830
@@ -7,7 +7,7 @@
   "dpr": 1,
   "touch": false,
   "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
-  "loadMs": 1044,
+  "loadMs": 1100,
   "quality": "auto",
   "msaa": 4,
   "scenes": [
@@ -17,10 +17,10 @@
       "frames": 283,
       "fps": 60,
       "medianMs": 16.7,
-      "p95Ms": 16.7,
+      "p95Ms": 16.8,
       "maxMs": 16.8,
       "draws": 465,
-      "triangles": 3924120,
+      "triangles": 3924116,
       "resolution": [
         1440,
         830
@@ -28,14 +28,14 @@
     },
     {
       "name": "飞越河道",
-      "elapsed": 4717,
-      "frames": 283,
-      "fps": 60,
+      "elapsed": 4716,
+      "frames": 260,
+      "fps": 55.1,
       "medianMs": 16.7,
-      "p95Ms": 16.8,
-      "maxMs": 16.8,
-      "draws": 449,
-      "triangles": 4153876,
+      "p95Ms": 33.3,
+      "maxMs": 50.1,
+      "draws": 448,
+      "triangles": 4155852,
       "resolution": [
         1440,
         830
@@ -44,13 +44,13 @@
     {
       "name": "天空之城 · 晚霞",
       "elapsed": 4716,
-      "frames": 283,
-      "fps": 60,
+      "frames": 280,
+      "fps": 59.4,
       "medianMs": 16.7,
       "p95Ms": 16.8,
-      "maxMs": 16.8,
-      "draws": 264,
-      "triangles": 2975769,
+      "maxMs": 33.3,
+      "draws": 263,
+      "triangles": 2972748,
       "resolution": [
         1440,
         830
@@ -62,7 +62,7 @@
       "frames": 283,
       "fps": 60,
       "medianMs": 16.7,
-      "p95Ms": 16.8,
+      "p95Ms": 16.7,
       "maxMs": 16.8,
       "draws": 277,
       "triangles": 3737630,
@@ -77,10 +77,10 @@
       "frames": 283,
       "fps": 60,
       "medianMs": 16.7,
-      "p95Ms": 16.7,
+      "p95Ms": 16.8,
       "maxMs": 16.8,
       "draws": 193,
-      "triangles": 2048776,
+      "triangles": 2048792,
       "resolution": [
         1440,
         830
@@ -88,14 +88,14 @@
     },
     {
       "name": "拆解演练 · 连发",
-      "elapsed": 4717,
+      "elapsed": 4716,
       "frames": 283,
       "fps": 60,
       "medianMs": 16.7,
       "p95Ms": 16.7,
       "maxMs": 16.8,
       "draws": 515,
-      "triangles": 3348165,
+      "triangles": 3348172,
       "resolution": [
         1440,
         830
@@ -110,7 +110,52 @@
       "p95Ms": 16.7,
       "maxMs": 16.8,
       "draws": 301,
-      "triangles": 2836191,
+      "triangles": 2833423,
+      "resolution": [
+        1440,
+        830
+      ]
+    },
+    {
+      "name": "白隼 · 高速突进",
+      "elapsed": 4716,
+      "frames": 262,
+      "fps": 55.6,
+      "medianMs": 16.7,
+      "p95Ms": 33.2,
+      "maxMs": 50.1,
+      "draws": 505,
+      "triangles": 4311109,
+      "resolution": [
+        1440,
+        830
+      ]
+    },
+    {
+      "name": "白隼 · 多重锁定",
+      "elapsed": 4717,
+      "frames": 264,
+      "fps": 56,
+      "medianMs": 16.7,
+      "p95Ms": 33.3,
+      "maxMs": 50,
+      "draws": 603,
+      "triangles": 2966997,
+      "resolution": [
+        1440,
+        830
+      ]
+    },
+    {
+      "name": "白隼 · 天幕交锋",
+      "elapsed": 4717,
+      "frames": 283,
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "maxMs": 16.8,
+      "draws": 413,
+      "triangles": 3100631,
       "resolution": [
         1440,
         830
