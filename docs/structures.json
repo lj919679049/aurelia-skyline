@@ -1,0 +1,25 @@
+{
+  "count": 676,
+  "categories": {
+    "rail": 30,
+    "pier": 134,
+    "building": 499,
+    "bridge": 12,
+    "circle": 1
+  },
+  "wallContacts": 830,
+  "deckContacts": 790,
+  "shots": 1086,
+  "double": 410,
+  "triangles": 1057138,
+  "totalBodies": 18007,
+  "blocked": 13,
+  "bypass": 30,
+  "plantChecks": 4497,
+  "restore": 676,
+  "burst": {
+    "simultaneous": 46,
+    "maximumVisible": 159
+  },
+  "batchCount": 196
+}

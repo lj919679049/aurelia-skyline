@@ -1,0 +1,15 @@
+.DS_Store
+node_modules/
+*.mp4
+*.mov
+*.MOV
+*.MP4
+*.pcm
+*.wav
+*.zip
+*.log
+*.part
+.env
+.env.*
+playwright-report/
+test-results/

@@ -1,0 +1,120 @@
+{
+  "browser": "159.0.8154.108",
+  "viewport": [
+    1440,
+    830
+  ],
+  "dpr": 1,
+  "touch": false,
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+  "loadMs": 1044,
+  "quality": "auto",
+  "msaa": 4,
+  "scenes": [
+    {
+      "name": "悬停 · 弦月湾",
+      "elapsed": 4717,
+      "frames": 283,
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "maxMs": 16.8,
+      "draws": 465,
+      "triangles": 3924120,
+      "resolution": [
+        1440,
+        830
+      ]
+    },
+    {
+      "name": "飞越河道",
+      "elapsed": 4717,
+      "frames": 283,
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "maxMs": 16.8,
+      "draws": 449,
+      "triangles": 4153876,
+      "resolution": [
+        1440,
+        830
+      ]
+    },
+    {
+      "name": "天空之城 · 晚霞",
+      "elapsed": 4716,
+      "frames": 283,
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "maxMs": 16.8,
+      "draws": 264,
+      "triangles": 2975769,
+      "resolution": [
+        1440,
+        830
+      ]
+    },
+    {
+      "name": "环线巡航 · 晴昼",
+      "elapsed": 4716,
+      "frames": 283,
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "maxMs": 16.8,
+      "draws": 277,
+      "triangles": 3737630,
+      "resolution": [
+        1440,
+        830
+      ]
+    },
+    {
+      "name": "车站 · 夜间",
+      "elapsed": 4716,
+      "frames": 283,
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "maxMs": 16.8,
+      "draws": 193,
+      "triangles": 2048776,
+      "resolution": [
+        1440,
+        830
+      ]
+    },
+    {
+      "name": "拆解演练 · 连发",
+      "elapsed": 4717,
+      "frames": 283,
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "maxMs": 16.8,
+      "draws": 515,
+      "triangles": 3348165,
+      "resolution": [
+        1440,
+        830
+      ]
+    },
+    {
+      "name": "云海护航 · 拦截",
+      "elapsed": 4716,
+      "frames": 283,
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "maxMs": 16.8,
+      "draws": 301,
+      "triangles": 2836191,
+      "resolution": [
+        1440,
+        830
+      ]
+    }
+  ]
+}

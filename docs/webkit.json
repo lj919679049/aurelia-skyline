@@ -1,0 +1,81 @@
+{
+  "target": "single file, offline",
+  "engine": "Playwright WebKit 26.5",
+  "challenges": {
+    "minAltitude": 2.4863746966567093,
+    "convoy": [
+      2,
+      1,
+      100,
+      50
+    ],
+    "bridge": {
+      "id": 673,
+      "name": "白浪桥",
+      "top": 0,
+      "pieces": 24,
+      "kind": "bridge",
+      "gone": true
+    },
+    "tower": {
+      "id": 181,
+      "name": "曜金中心",
+      "top": 138.92560708079102,
+      "pieces": 32,
+      "kind": "building",
+      "gone": false
+    },
+    "race": 1,
+    "stamp": 89,
+    "drone": "click",
+    "clear": 7.16,
+    "rank": "A",
+    "repaint": true,
+    "persistent": true
+  },
+  "desktop": {
+    "sites": 11,
+    "landmarks": 6,
+    "special": 8,
+    "escortDistance": 204.9,
+    "move": [
+      4.5,
+      124.09,
+      1519.97,
+      0.74,
+      58.19
+    ],
+    "photo": [
+      2880,
+      1720
+    ],
+    "tour": "17 shots, restore, skip, coach, sky camera, automatic return, fly from the current scene",
+    "controls": "flight, orbit, zoom, 4 flight and 5 train views, weather, sound, pause, photo, map, modes, train speed"
+  },
+  "touch844": {
+    "viewport": [
+      844,
+      390
+    ],
+    "moved": [],
+    "twoPointers": false,
+    "pinch": null,
+    "fire": true,
+    "tapDrone": true,
+    "tapPulse": true,
+    "tourShots": 17
+  },
+  "touch390": {
+    "viewport": [
+      390,
+      844
+    ],
+    "moved": [],
+    "twoPointers": false,
+    "pinch": null,
+    "fire": true,
+    "tapDrone": true,
+    "tapPulse": true,
+    "tourShots": 11
+  }
+}

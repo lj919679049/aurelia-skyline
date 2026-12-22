@@ -1,0 +1,288 @@
+{
+  "layout": [
+    {
+      "ratio": 0.35,
+      "samples": 5886,
+      "clipped": 0,
+      "blocked": 0,
+      "maxX": 0.904,
+      "maxY": 0.5
+    },
+    {
+      "ratio": 0.37,
+      "samples": 5886,
+      "clipped": 0,
+      "blocked": 0,
+      "maxX": 0.904,
+      "maxY": 0.5
+    },
+    {
+      "ratio": 0.462,
+      "samples": 5886,
+      "clipped": 0,
+      "blocked": 0,
+      "maxX": 0.843,
+      "maxY": 0.502
+    },
+    {
+      "ratio": 0.56,
+      "samples": 5886,
+      "clipped": 0,
+      "blocked": 0,
+      "maxX": 0.737,
+      "maxY": 0.524
+    },
+    {
+      "ratio": 0.79,
+      "samples": 5886,
+      "clipped": 0,
+      "blocked": 0,
+      "maxX": 0.762,
+      "maxY": 0.583
+    },
+    {
+      "ratio": 1,
+      "samples": 5886,
+      "clipped": 0,
+      "blocked": 0,
+      "maxX": 0.819,
+      "maxY": 0.628
+    },
+    {
+      "ratio": 1.12,
+      "samples": 5886,
+      "clipped": 0,
+      "blocked": 0,
+      "maxX": 0.853,
+      "maxY": 0.654
+    },
+    {
+      "ratio": 1.46,
+      "samples": 5886,
+      "clipped": 0,
+      "blocked": 0,
+      "maxX": 0.711,
+      "maxY": 0.709
+    },
+    {
+      "ratio": 1.78,
+      "samples": 5886,
+      "clipped": 0,
+      "blocked": 0,
+      "maxX": 0.583,
+      "maxY": 0.709
+    },
+    {
+      "ratio": 2.17,
+      "samples": 5886,
+      "clipped": 0,
+      "blocked": 0,
+      "maxX": 0.478,
+      "maxY": 0.709
+    }
+  ],
+  "samples": 58860,
+  "initialLocks": 1890,
+  "paths": [
+    {
+      "mode": "abandon",
+      "ratio": 1.78,
+      "fps": 60,
+      "score": 0,
+      "health": 0,
+      "removed": 1,
+      "pulses": 0,
+      "elapsed": 20.83
+    },
+    {
+      "mode": "abandon",
+      "ratio": 0.46,
+      "fps": 24,
+      "score": 0,
+      "health": 0,
+      "removed": 1,
+      "pulses": 0,
+      "elapsed": 20.92
+    },
+    {
+      "mode": "abandon",
+      "ratio": 2.17,
+      "fps": 30,
+      "score": 0,
+      "health": 0,
+      "removed": 1,
+      "pulses": 0,
+      "elapsed": 20.9
+    },
+    {
+      "mode": "abandon",
+      "ratio": 0.37,
+      "fps": 18,
+      "score": 0,
+      "health": 0,
+      "removed": 1,
+      "pulses": 0,
+      "elapsed": 20.94
+    },
+    {
+      "mode": "abandon",
+      "ratio": 1.12,
+      "fps": 42,
+      "score": 0,
+      "health": 0,
+      "removed": 1,
+      "pulses": 0,
+      "elapsed": 20.86
+    },
+    {
+      "mode": "precision",
+      "ratio": 1.78,
+      "fps": 60,
+      "score": 500,
+      "health": 100,
+      "removed": 16,
+      "pulses": 0,
+      "elapsed": 20.55
+    },
+    {
+      "mode": "precision",
+      "ratio": 0.46,
+      "fps": 24,
+      "score": 500,
+      "health": 100,
+      "removed": 16,
+      "pulses": 0,
+      "elapsed": 20.58
+    },
+    {
+      "mode": "precision",
+      "ratio": 2.17,
+      "fps": 30,
+      "score": 500,
+      "health": 100,
+      "removed": 16,
+      "pulses": 0,
+      "elapsed": 20.67
+    },
+    {
+      "mode": "precision",
+      "ratio": 0.37,
+      "fps": 18,
+      "score": 500,
+      "health": 100,
+      "removed": 16,
+      "pulses": 0,
+      "elapsed": 20.94
+    },
+    {
+      "mode": "precision",
+      "ratio": 1.12,
+      "fps": 42,
+      "score": 500,
+      "health": 100,
+      "removed": 16,
+      "pulses": 0,
+      "elapsed": 20.6
+    },
+    {
+      "mode": "auto",
+      "ratio": 1.78,
+      "fps": 60,
+      "score": 455,
+      "health": 80,
+      "removed": 15,
+      "pulses": 0,
+      "elapsed": 26.22
+    },
+    {
+      "mode": "auto",
+      "ratio": 0.46,
+      "fps": 24,
+      "score": 455,
+      "health": 80,
+      "removed": 15,
+      "pulses": 0,
+      "elapsed": 26.08
+    },
+    {
+      "mode": "auto",
+      "ratio": 2.17,
+      "fps": 30,
+      "score": 455,
+      "health": 80,
+      "removed": 15,
+      "pulses": 0,
+      "elapsed": 26.4
+    },
+    {
+      "mode": "auto",
+      "ratio": 0.37,
+      "fps": 18,
+      "score": 455,
+      "health": 80,
+      "removed": 15,
+      "pulses": 0,
+      "elapsed": 26.22
+    },
+    {
+      "mode": "auto",
+      "ratio": 1.12,
+      "fps": 42,
+      "score": 455,
+      "health": 80,
+      "removed": 15,
+      "pulses": 0,
+      "elapsed": 26.19
+    },
+    {
+      "mode": "pulse",
+      "ratio": 1.78,
+      "fps": 60,
+      "score": 500,
+      "health": 100,
+      "removed": 16,
+      "pulses": 2,
+      "elapsed": 22.15
+    },
+    {
+      "mode": "pulse",
+      "ratio": 0.46,
+      "fps": 24,
+      "score": 500,
+      "health": 100,
+      "removed": 16,
+      "pulses": 2,
+      "elapsed": 21.92
+    },
+    {
+      "mode": "pulse",
+      "ratio": 2.17,
+      "fps": 30,
+      "score": 500,
+      "health": 100,
+      "removed": 16,
+      "pulses": 2,
+      "elapsed": 22.4
+    },
+    {
+      "mode": "pulse",
+      "ratio": 0.37,
+      "fps": 18,
+      "score": 500,
+      "health": 100,
+      "removed": 16,
+      "pulses": 2,
+      "elapsed": 22.06
+    },
+    {
+      "mode": "pulse",
+      "ratio": 1.12,
+      "fps": 42,
+      "score": 500,
+      "health": 100,
+      "removed": 16,
+      "pulses": 2,
+      "elapsed": 22.19
+    }
+  ]
+}

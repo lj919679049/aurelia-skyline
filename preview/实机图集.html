@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>实机图集 · 弦月湾</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffc748;--fg:#edf7ff;--dim:#a8baca;--gap:clamp(14px,2.65vw,54px)}
+body{margin:0;background:#08131d;color:var(--fg);font:15px "Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;display:grid;height:100vh;height:100dvh;grid-template-rows:auto minmax(0,1fr) auto auto;overflow:hidden;padding:max(14px,env(safe-area-inset-top)) max(var(--gap),env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(var(--gap),env(safe-area-inset-left))}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:3px}
+header,section,nav,header strong{display:flex;align-items:center}
+header{justify-content:space-between;gap:16px;padding-bottom:15px}
+header strong{gap:12px;font-size:20px;letter-spacing:.12em;font-style:italic}
+header svg{width:39px;height:34px}
+header small{font:600 11px Arial;letter-spacing:.26em;color:#b2cadd;margin-left:5px}
+header a{color:var(--gold);font-weight:650;letter-spacing:.05em;display:flex;align-items:center;gap:10px;min-height:39px}
+header a:after{content:'↗';font-size:21px}
+main{isolation:isolate;position:relative;background:#050c14;overflow:hidden;touch-action:pan-y pinch-zoom}
+#fill{background-repeat:no-repeat;background-position:center;background-size:cover;position:absolute;inset:-50px;opacity:.35;filter:blur(35px);z-index:-1}
+#image{display:block;height:100%;width:100%;object-fit:contain;user-select:none}
+#src{height:100%;display:block;cursor:zoom-in}
+section{gap:clamp(12px,2vw,36px);min-height:94px;padding:13px 0}
+#counter{font:italic 800 24px Arial;color:var(--gold);min-width:77px;white-space:nowrap}
+#counter small{color:#a5b4c1;font:500 14px Arial}
+h1,p{margin:0}
+h1{font-size:21px;letter-spacing:.05em;font-weight:650}
+p{font-size:14px;margin-top:5px;color:#bfcede;line-height:1.6}
+nav{gap:9px;margin-left:auto}
+nav button{font-size:24px;display:grid;place-items:center;min-width:48px;height:44px;border:1px solid #577088}
+nav button:hover{color:var(--gold);border-color:currentColor}
+ol{list-style:none;display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px;margin:0;scrollbar-color:#516574 #0e1c29;scrollbar-width:thin;scroll-snap-type:x proximity}
+li{flex-shrink:0;scroll-snap-align:center}
+li button{display:block;position:relative;opacity:.58}
+li img{display:block;height:clamp(50px,8.2vh,101px);aspect-ratio:16/9;object-fit:cover}
+li button:hover,li button[aria-current]{opacity:1}
+li button[aria-current]:before{content:"";position:absolute;inset:0;border:3px solid var(--gold)}
+li span{position:absolute;left:5px;bottom:4px;font:700 italic 12px Arial;text-shadow:0 1px 4px #020e14}
+@media(max-width:670px){
+header{padding-bottom:9px}
+header small{display:none}
+header strong{font-size:17px;gap:7px}
+header svg{width:32px}
+header a{font-size:14px}
+section{display:grid;grid-template-columns:auto 1fr auto;gap:10px}
+#caption{display:contents}
+#counter{font-size:18px;min-width:0}
+#counter small{font-size:12px}
+h1{font-size:16px}
+p{grid-row:2;grid-column:1/-1;font-size:13px;margin:0;min-height:3.2em}
+nav{gap:6px}
+nav button{min-width:37px;height:37px}
+}
+@media(max-height:520px) and (orientation:landscape){
+body{padding-top:3px;padding-bottom:5px;grid-template-rows:auto minmax(0,1fr) auto}
+header{padding:0 0 4px}
+header strong{font-size:15px}
+header svg{width:27px;height:29px}
+header a{font-size:13px;min-height:29px}
+section{min-height:48px;padding:8px 0 0}
+h1,#counter{font-size:16px}
+#caption p{font-size:11px;margin-top:2px}
+nav button{height:36px}
+ol{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+<strong>
+<svg viewBox="0 0 48 46" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="23" cy="23" r="18.4"/><path d="M10 35 23 10l8 16m-14 0h10"/><path d="M36 9C67 0 8 44 3 37q-1-2 1-4" stroke="#ffce56"/></svg>
+弦月湾 · 实机图集 <small>AURELIA</small></strong>
+<a href="../弦月湾-天空之城.html">进入游戏</a>
+</header>
+<main>
+<div id="fill"></div>
+<a id="src" aria-label="打开原始分辨率图片" target="_blank" rel="noopener"><img id="image" draggable="false" alt=""></a>
+</main>
+<section>
+<div id="counter"><span id="index"></span><small> / 32</small></div>
+<div id="caption" aria-live="polite"><h1></h1><p></p></div>
+<nav aria-label="翻页"><button id="prev" aria-label="上一张">←</button><button id="next" aria-label="下一张">→</button></nav>
+</section>
+<ol aria-label="选择图片"></ol>
+<script>
+if(location.protocol==='https:'||location.protocol==='http:')document.querySelector('header a').href='../'
+const shots=[
+ ['海湾起航','从南侧河口出发。头顶是巨月，正前方是悬在水面上空的天空之城。'],
+ ['巨月','到「月海云端」切换星夜。在拍照模式隐藏飞行器，就能看见完整月面。'],
+ ['弦月号','按 2 乘上弦月号。双线环轨绕城 9.19 公里，按 X 可以改变巡航倍速。'],
+ ['潮汐港','环线首站。阳光透过拱形顶棚，沿站台向前移动。'],
+ ['第三节车厢','列车模式下按 C 切到观景席，拖动画面，透过侧窗看河湾。'],
+ ['暮色之城','到天空之城，按 L 切换晚霞。塔尖和空港处在云层上方。'],
+ ['驾驶舱','飞行时切换到座舱，透过风挡对准桥洞，按 Q 压低高度。'],
+ ['星桥双城','两座塔之间留有航道。可以穿过中间的开口，再沿河谷转向。'],
+ ['天城瀑布','从湾心环道抬头看悬岛底部，瀑布从空中花园落进港湾。'],
+ ['月海云端','从上层云海接近天穹之巅。拖动镜头，让主塔与月亮重合。'],
+ ['贴水航道','沿主河道低飞，从高架桥下的拱洞穿过，注意避开水上巴士。'],
+ ['桌面驾驶','左下是随航向旋转的小地图，右下显示速度、高度和剩余弹药。'],
+ ['手机竖屏','左摇杆控制前进与转向，右手负责升降、加力和开火。'],
+ ['海湾新貌','南岸的阶梯楼、弧形公寓、玻璃双塔与低层街区围绕两岸展开。'],
+ ['棕榈水岸','地图里选「特别航点」再选「椰风水岸」，就能近看棕榈、花树、日棚与步道。'],
+ ['新版驾驶界面','按 G 进入城市挑战，Tab 打开地图，右上角切换时段、视角、声音或暂停。'],
+ ['飞虹竞速','九道航门贯穿河道。根据下一个航门的高度提前升降，漏过会加罚 3 秒。'],
+ ['城市挑战','完成任一挑战解锁对应的涂装。最佳成绩和涂装选择保存在本机浏览器。'],
+ ['夕照长堤','从高铁桥下沿东侧水岸前行，可以在晚霞里看到游船和长堤。'],
+ ['飞艇伴飞','特别航点会把你带到正在巡航的七号飞艇旁。自由飞行时操纵方向即可脱离编队。'],
+ ['拆除桥梁','白浪桥断开后，桥面与拱架分别落下。按 Y 重建城市，恢复桥上的车流。'],
+ ['楼体断裂','点击高楼的上半部使楼体断开。再瞄准残部，就能清除下层。'],
+ ['空域拦截','点红框逐架瞄准，或按住空格辅助锁定。连续拦截三波共九架靶机。'],
+ ['云海护航','守住七号飞艇的护盾。重型机要命中两次，敌机接近后按 X 释放脉冲。'],
+ ['六站集章','列车进站时按空格或点盖章。越靠近站台中心，分数越高。'],
+ ['北湾巨月','「北湾巨月」会直接切到晚霞，在北岸水面仰望悬在天际的月海。'],
+ ['月华喷泉','星夜下的半圆观景台。降低高度，能看见灯带、水柱和岸线倒影。'],
+ ['垂直森林','错层露台上分布着不同高度的空中花园，旁边是越过海湾的高架线。'],
+ ['触屏护航','自动伴飞时可以直接点目标。左下角显示脉冲冷却时间，准备好后点按释放。'],
+ ['触屏驾驶','横屏适合穿桥。按住下降接近水面，用左手摇杆微调机头。'],
+ ['云下车流','切到俯瞰视角，主路和路口有不同色温的灯光，前灯与尾灯跟随车辆移动。'],
+ ['滨海夜行','从绿荫大道望向中央悬岛。按 H 隐去仪表，或按 P 冻结当前画面拍照。']
+]
+const $=id=>document.getElementById(id)
+const number=i=>String(i+1).padStart(2,'0')
+const url=i=>number(i)+'-'+shots[i][0]+'.jpg'
+const list=document.querySelector('ol')
+let current=-1
+const buttons=shots.map(([title],i)=>{
+ const li=document.createElement('li'),b=document.createElement('button'),t=document.createElement('img'),n=document.createElement('span')
+ b.setAttribute('aria-label',title)
+ b.title=title
+ t.alt='';t.src=url(i);t.loading='lazy'
+ n.textContent=number(i)
+ b.append(t,n);li.append(b);list.append(li)
+ b.onclick=()=>show(i)
+ return b
+})
+function show(i){
+ current=(i+shots.length)%shots.length
+ const [title,copy]=shots[current]
+ const photo=url(current)
+ $('index').textContent=number(current)
+ $('image').alt=title
+ $('src').href=$('image').src=photo
+ $('fill').style.backgroundImage='url("'+photo+'")'
+ document.querySelector('h1').textContent=title
+ document.querySelector('p').textContent=copy
+ buttons.forEach((b,j)=>{if(current===j)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})
+ const b=buttons[current]
+ list.scrollLeft=b.offsetLeft-list.offsetLeft+b.offsetWidth*.5-list.clientWidth*.5
+ try{history.replaceState(null,'','#'+number(current))}catch{}
+}
+$('next').onclick=()=>show(current+1)
+$('prev').onclick=()=>show(current-1)
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.code==='ArrowRight'||e.code==='ArrowLeft'){
+   e.preventDefault()
+   show(current+(e.code==='ArrowRight'?1:-1))
+ }else if(e.code==='Home')show(0)
+ else if(e.code==='End')show(shots.length-1)
+})
+const initial=()=>show(Math.max(0,Math.min(shots.length-1,parseInt(location.hash.slice(1),10)-1||0)))
+window.addEventListener('hashchange',initial)
+let start=null
+const pane=document.querySelector('main')
+pane.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true})
+pane.addEventListener('touchend',e=>{
+ const up=e.changedTouches[0]
+ if(start&&Math.abs(start.clientX-up.clientX)>Math.max(52,Math.abs(start.clientY-up.clientY)*1.2)){
+   e.preventDefault()
+   show(current+(up.clientX<start.clientX?1:-1))
+ }
+ start=null
+},{passive:false})
+initial()
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "desktop": {
+    "size": [
+      960,
+      540
+    ],
+    "compact": false,
+    "hdr": true,
+    "samples": 4,
+    "spots": 75,
+    "train": 90,
+    "flightViews": 12,
+    "tour": 51,
+    "events": 33,
+    "badChannels": 0,
+    "glErrors": [],
+    "darkest": 44.3,
+    "lightest": 188.4,
+    "minContrast": 14.4,
+    "lowContrast": [
+      {
+        "name": "view 3/2",
+        "sigma": 14.4
+      }
+    ]
+  },
+  "mobile": {
+    "size": [
+      540,
+      960
+    ],
+    "compact": true,
+    "hdr": true,
+    "samples": 0,
+    "spots": 75,
+    "train": 90,
+    "flightViews": 12,
+    "tour": 33,
+    "events": 33,
+    "badChannels": 0,
+    "glErrors": [],
+    "darkest": 41.8,
+    "lightest": 177.9,
+    "minContrast": 14.2,
+    "lowContrast": [
+      {
+        "name": "view 3/2",
+        "sigma": 14.2
+      }
+    ]
+  }
+}

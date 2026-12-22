@@ -1,0 +1,148 @@
+{
+  "protectedGroups": 464,
+  "protectedTriangles": 230640,
+  "scenarios": [
+    {
+      "label": "潮汐港上方",
+      "first": "潮汐港站",
+      "contact": [
+        580.88,
+        70.95,
+        1113.16
+      ],
+      "fixed": true
+    },
+    {
+      "label": "白帆湾上方",
+      "first": "白帆湾站",
+      "contact": [
+        1150.19,
+        76.58,
+        354.48
+      ],
+      "fixed": true
+    },
+    {
+      "label": "云庭上方",
+      "first": "云庭站",
+      "contact": [
+        1123.38,
+        87.83,
+        -917.19
+      ],
+      "fixed": true
+    },
+    {
+      "label": "星桥上方",
+      "first": "星桥站",
+      "contact": [
+        -489.18,
+        112.57,
+        -913.23
+      ],
+      "fixed": true
+    },
+    {
+      "label": "镜湖上方",
+      "first": "镜湖站",
+      "contact": [
+        -1187.02,
+        76.6,
+        -284.16
+      ],
+      "fixed": true
+    },
+    {
+      "label": "望月台上方",
+      "first": "望月台站",
+      "contact": [
+        -1113.23,
+        74.98,
+        935.33
+      ],
+      "fixed": true
+    },
+    {
+      "label": "水岸 1549",
+      "first": "候船廊",
+      "contact": [
+        -75,
+        10.6,
+        1562
+      ],
+      "fixed": true
+    },
+    {
+      "label": "水岸 1015",
+      "first": "候船廊",
+      "contact": [
+        75,
+        10.6,
+        1028
+      ],
+      "fixed": true
+    },
+    {
+      "label": "水岸 -964",
+      "first": "候船廊",
+      "contact": [
+        75,
+        10.6,
+        -951
+      ],
+      "fixed": true
+    },
+    {
+      "label": "水岸 -1835",
+      "first": "候船廊",
+      "contact": [
+        -75,
+        10.6,
+        -1822
+      ],
+      "fixed": true
+    },
+    {
+      "label": "悬岛底部",
+      "first": "天空之城基座",
+      "contact": [
+        15,
+        258.04,
+        25
+      ],
+      "fixed": true
+    },
+    {
+      "label": "斜穿高层",
+      "first": "曜金中心",
+      "contact": [
+        -179.5,
+        138.97,
+        1331.75
+      ],
+      "fixed": false
+    },
+    {
+      "label": "俯冲跨河桥",
+      "first": "白浪桥",
+      "contact": [
+        22,
+        14.81,
+        1230.8
+      ],
+      "fixed": false
+    },
+    {
+      "label": "横穿桥墩",
+      "first": "高架桥墩",
+      "contact": [
+        -110.7,
+        23.5,
+        1446.02
+      ],
+      "fixed": false
+    }
+  ],
+  "sweeps": 70,
+  "regularAim": 48
+}

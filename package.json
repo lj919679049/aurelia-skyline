@@ -1,0 +1,20 @@
+{
+  "name": "aurelia-skyline",
+  "version": "2.0.0",
+  "description": "弦月湾 · 天空之城，带环城高铁、自由飞行和六项城市挑战的离线 WebGL 游戏",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/pack.mjs",
+    "start": "python3 -m http.server 8932 --bind 127.0.0.1",
+    "test": "node tools/survey.mjs --strict && node tools/trials.mjs && node tools/escort.mjs && node tools/impacts.mjs && node tools/collapse.mjs",
+    "check": "node tools/check.cjs",
+    "smoke": "node tools/smoke.cjs",
+    "frames": "node tools/frames.cjs",
+    "benchmark": "node tools/perf.cjs",
+    "stills": "node tools/stills.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

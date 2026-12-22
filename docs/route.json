@@ -1,0 +1,243 @@
+{
+  "length": 9190.8,
+  "seconds": 162.366,
+  "stops": [
+    "潮汐港",
+    "白帆湾",
+    "云庭",
+    "星桥",
+    "镜湖",
+    "望月台"
+  ],
+  "clearance": {
+    "count": 0,
+    "first": []
+  },
+  "viewClearance": {
+    "1.78": {
+      "count": 0,
+      "first": []
+    },
+    "0.462": {
+      "count": 0,
+      "first": []
+    },
+    "2.17": {
+      "count": 0,
+      "first": []
+    }
+  },
+  "flightChecks": [
+    {
+      "spot": "弦月湾",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "飞虹桥",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "天空之城",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "天穹之巅",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "东空港",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "镜湖水岸",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "星桥北岸",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "白帆湾",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "潮汐音乐厅",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "白帆双塔",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "云庭植物园",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "星桥双城",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "镜湖之眼",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "望月台",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "月海云端",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "贴水航道",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "天城瀑布",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "椰风水岸",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "夕照长堤",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "镜湖沙滩",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "星桥船埠",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "月华喷泉",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "垂直森林",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "北湾巨月",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    },
+    {
+      "spot": "飞艇伴飞",
+      "hit": false,
+      "drift": 0,
+      "camHit": false
+    }
+  ],
+  "loops": {
+    "laps": 1,
+    "metres": 9190.872494813093,
+    "stationCount": 6
+  },
+  "voyages": [
+    {
+      "name": "星桥双城",
+      "steps": 277,
+      "blocked": 0,
+      "camBlocked": 0,
+      "position": [
+        -607,
+        112,
+        -878.5953809546706
+      ]
+    },
+    {
+      "name": "弦月湾桥下",
+      "steps": 248,
+      "blocked": 0,
+      "camBlocked": 0,
+      "position": [
+        0,
+        27,
+        1281.2318116140927
+      ]
+    }
+  ],
+  "axisTest": [
+    25.513389558251312,
+    107,
+    -1307.8767183109062
+  ],
+  "maxAltitude": 1060,
+  "shuttles": {
+    "routes": 176,
+    "samples": 225280,
+    "clearance": 5,
+    "obstructions": 0
+  },
+  "tours": [
+    {
+      "portrait": false,
+      "seconds": 68,
+      "ticks": 2041,
+      "shots": 17,
+      "blocked": 0,
+      "restored": true,
+      "takeovers": 17
+    },
+    {
+      "portrait": true,
+      "seconds": 42,
+      "ticks": 1261,
+      "shots": 11,
+      "blocked": 0,
+      "restored": true,
+      "takeovers": 11
+    }
+  ]
+}

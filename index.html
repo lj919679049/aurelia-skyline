@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#092033">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<!-- web:begin -->
+<meta name="description" content="驾驶飞行器穿过巨月下的未来海湾，搭乘环城高铁，参加竞速、拦截和飞艇护航等六项挑战。支持键鼠与触控。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="弦月湾 · 天空之城 ｜ AURELIA">
+<meta property="og:description" content="在巨月下的未来都市自由飞行，乘高铁环游海湾，或跟随飞艇穿越云海。打开即可试玩。">
+<meta property="og:url" content="https://lj919679049.github.io/aurelia-skyline/">
+<meta property="og:image" content="https://lj919679049.github.io/aurelia-skyline/preview/16-%E6%96%B0%E7%89%88%E9%A9%BE%E9%A9%B6%E7%95%8C%E9%9D%A2.jpg">
+<meta property="og:image:alt" content="从飞行器后方远望巨月、天空之城与白浪桥">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="modulepreload" href="src/main.js">
+<link rel="modulepreload" href="lib/three.module.js">
+<link rel="modulepreload" href="lib/three.core.js">
+<link rel="modulepreload" href="src/world.js">
+<link rel="modulepreload" href="src/interface.js">
+<link rel="modulepreload" href="src/render.js">
+<link rel="modulepreload" href="src/sky.js">
+<link rel="preload" href="assets/relief.jpg" as="image" crossorigin="anonymous">
+<link rel="preload" href="assets/weather.jpg" as="image" crossorigin="anonymous">
+<link rel="preload" href="assets/lroc.jpg" as="image" crossorigin="anonymous">
+<!-- web:end -->
+<title>弦月湾 · 天空之城 ｜ AURELIA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e253a'/%3E%3Ccircle fill='none' stroke='white' stroke-width='3' cx='32' cy='32' r='22'/%3E%3Cpath fill='%23ffae54' d='M32 10 49 48 32 38 15 48Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="game.css">
+</head>
+<body data-mode="air" data-layer="play">
+<svg id="glyphs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <symbol id="i-emblem" viewBox="0 0 48 48">
+    <path d="M10 34a17.9 17.9 0 1 1 5 5.2M29.5 41.4c3.9-1.2 6.8-3.4 9.1-6.6" fill="none" stroke-width="2.2"/>
+    <path d="M9.7 35.5 24 11.8l13.2 23.3L24 27l-5.6 3.4 5.8-11.3-9.8 14.2Z" stroke="none" fill="currentColor"/>
+    <path d="M3.8 37C11.5 39.5 46 19.2 46 12.3c0-1.6-2.9-1.3-6.7-.1" stroke="#ffc37b" stroke-width="2.2"/>
+    <circle cx="8.7" cy="36.7" r="2.3" fill="#ffc37b" stroke="none"/>
+  </symbol>
+  <symbol id="i-ship" viewBox="0 0 28 26">
+    <path d="M14 2.1c1.1 0 1.8 2.8 2.3 5.3l1.6 5 7.6 5.5v2.4l-8.8-2.4-.8 2.1 2 2.9v1.2L14 23l-3.9 1.1v-1.2l2-2.9-.8-2.1-8.8 2.4v-2.4l7.6-5.5 1.6-5c.5-2.5 1.2-5.3 2.3-5.3Z" fill="currentColor" stroke-width="1.25"/>
+    <path d="M7 14.4v-4.1m14 4.1v-4.1" stroke-width="2.2"/>
+  </symbol>
+  <symbol id="i-train" viewBox="0 0 26 26">
+    <path d="M6.1 19.4c-1.6-1.2-1.9-3.3-1.6-6.7l.8-6.9C5.6 3.2 8.8 2.1 13 2.1s7.4 1.1 7.7 3.7l.8 6.9c.3 3.4 0 5.5-1.6 6.7-2.9 2.2-10.9 2.2-13.8 0Z"/>
+    <path d="M6.9 8h12.2l.4 4.5-6.5 1.2-6.5-1.2Zm3.5-3h5.2M7 16.1l2 1m10-1-2 1M8 21l-2.6 3.1M18 21l2.6 3.1M8 23h10"/>
+  </symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.35"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></symbol>
+  <symbol id="i-dusk" viewBox="0 0 24 24"><path d="M2 17h20M5.6 20.4h12.8M12 3v2.5M2.6 12h2.1M19.3 12h2.1M5.5 5.5l1.8 1.9M18.5 5.5l-1.8 1.9M7 14a5 5 0 0 1 10 0"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 14.3a9.1 9.1 0 1 1-11-11 7.2 7.2 0 0 0 11 11Z"/><path d="m17.8 2 .75 2.4L21 5l-2.45.75L17.8 8l-.68-2.25L15 5l2.12-.6Z" fill="currentColor" stroke-width=".8"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="m7 6.5 1.6-2.6h6.8L17 6.5h3c1.1 0 2 .9 2 2v9.1c0 1-.9 2-2 2H4c-1.1 0-2-1-2-2V8.5c0-1.1.9-2 2-2Z"/><circle cx="12" cy="12.8" r="3.7"/></symbol>
+  <symbol id="i-view" viewBox="0 0 24 24"><path d="M3 9V5c0-1.1.9-2 2-2h4M21 9V5c0-1.1-.9-2-2-2h-4M3 15v4c0 1.1.9 2 2 2h4M21 15v4c0 1.1-.9 2-2 2h-4"/><path d="M5.8 12C7 10 9 8.5 12 8.5s5 1.5 6.2 3.5C17 14 15 15.5 12 15.5S7 14 5.8 12Z"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4.2v14.4L7 15H3ZM16.5 9.5l5 5M16.5 14.5l5-5"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4.2v14.4L7 15H3ZM15.7 8a6 6 0 0 1 0 8m2.9-11a10.1 10.1 0 0 1 0 14"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.3 5v14M15.7 5v14" stroke-width="3.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3.5 13.5 8.4L6 20.5Z" fill="currentColor" stroke-width="2.1"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m6.5-6.5L4 12l6.5 6.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m2.5 6 6.2-3L15 6l6.5-3v15L15 21l-6.3-3-6.2 3ZM8.7 3v15M15 6v15"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.8 9a8.8 8.8 0 1 1 .5 7M3 3v6h6"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 1 1 4 2.8C12 12.4 12 13 12 14M12 17h.01" stroke-width="2.1"/></symbol>
+  <symbol id="i-height" viewBox="0 0 24 24"><path d="M4 18h16M6 12l6-7 6 7M12 5v10"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7" stroke-width="2.6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" stroke-width="2.6"/></symbol>
+  <symbol id="i-speed" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M5 19l7-7 7 7" stroke-width="2.4"/></symbol>
+  <symbol id="i-shot" viewBox="0 0 32 32"><path d="m7 22 2.7-6.3 11-11.1L28 3l-1.5 7.4L15.5 21.5 9 24l-1.2-1.2Z" fill="currentColor" stroke-width="1.2"/><path d="m17 9-7-.7-5.3 5.9 6.5 1.1M22 15l.6 6.3-6.1 5.9-1.1-6.8M3 23l3.7-3.7M8.4 28l3.2-3.2M3 29l4.5-4.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11.5-7 11.5S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-hide" viewBox="0 0 24 24"><path d="M9 5H4v5m16 0V5h-5M9 19H4v-5m16 0v5h-5"/></symbol>
+  <symbol id="i-race" viewBox="0 0 28 28"><path d="M3 25 8 4M8 5h17l-3 13H5" stroke-width="2"/><path d="m8 5-1.4 6.5h8.5L16.5 5zm7.1 6.5L13.6 18H22l1.5-6.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-target" viewBox="0 0 28 28"><circle cx="14" cy="14" r="9.5"/><circle cx="14" cy="14" r="3"/><path d="M14 7V1m0 26v-6M1 14h6m14 0h6"/></symbol>
+  <symbol id="i-parcel" viewBox="0 0 28 28"><path d="M3 8 14 2l11 6v12l-11 6-11-6zm0 0 11 6L25 8M14 26V14M8 5l11 6v6"/></symbol>
+  <symbol id="i-crash" viewBox="0 0 28 28"><path d="m2 24 3-9 11-11 8 8-11 11-9 2Zm3-9 8 8M16 4l4-2 6 6-2 4M6 21l-3 4m15-1 6-5m-20-8 6-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 28 28"><path d="M14 2 4 6v7q0 7 10 13 10-6 10-13V6Z"/><path d="m8 15 4-1 2-6 2 6 4 1-4 1-2 4-2-4Z"/></symbol>
+  <symbol id="i-stamp" viewBox="0 0 28 28"><path d="M5 20v-3a3 3 0 0 1 3-3h4v-3c0-2-2-3-2-5a4 4 0 0 1 8 0c0 2-2 3-2 5v3h4a3 3 0 0 1 3 3v3H5zm-1 4h20"/></symbol>
+  <symbol id="i-repair" viewBox="0 0 24 24"><path d="M4 21V9h5V3h9v18m-16 0h20M8 12v5m5-10h1m-1 4h1m-1 4h1"/></symbol>
+  <symbol id="i-locked" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+</defs>
+</svg>
+<canvas id="stage" aria-label="弦月湾三维城市，拖动环顾，滚轮缩放"></canvas>
+<main id="hud" aria-label="驾驶界面">
+  <div id="shade"></div>
+  <div id="identity">
+    <svg class="brandmark"><use href="#i-emblem"/></svg>
+    <div><div id="location">弦月湾</div><div id="citysub">LUNA BAY</div></div>
+  </div>
+  <div id="direction"><canvas id="compass" width="560" height="84"></canvas></div>
+  <div id="actions">
+    <button class="lens sun" data-act="sky" aria-label="切换时段" title="切换时段  L"><svg><use href="#i-sun"/></svg><span>14:20</span></button>
+    <button class="lens" data-act="camera" aria-label="切换视角" title="切换视角  C"><svg><use href="#i-view"/></svg></button>
+    <button class="lens" data-act="audio" aria-label="开启声音" title="开启声音  M"><svg><use href="#i-mute"/></svg></button>
+    <button class="lens" data-act="pause" aria-label="暂停与操作说明" title="暂停与操作说明  Esc"><svg><use href="#i-pause"/></svg></button>
+  </div>
+  <div id="mission">
+    <button id="challenge" data-act="jobs" title="挑战与涂装  G" aria-label="挑战与涂装">
+      <svg><use href="#i-race"/></svg><strong>挑战</strong><span id="tally">0 / 6</span><kbd class="desktop">G</kbd>
+    </button>
+    <button id="tracker" data-act="jobs" aria-label="挑战进度与选项" hidden>
+      <span class="tracker-name"><svg><use id="tracker-icon" href="#i-race"/></svg><strong id="challenge-name"></strong><b id="timer"></b></span>
+      <span id="progress"></span><span class="task-line"><span id="objective"></span><b id="count"></b></span>
+    </button>
+  </div>
+  <div id="aiming" class="air-only" aria-hidden="true">
+    <div id="aim">
+      <svg viewBox="0 0 52 52">
+        <path d="M4 26h10m12-22v10m22 12H38M26 48V38"/>
+        <path id="brackets" d="M8 18v-5l5-5h5m16 0h5l5 5v5M8 34v5l5 5h5m16 0h5l5-5v-5"/>
+        <path id="confirm" d="M12 12l8 8m12 12 8 8m-28 0 8-8m12-12 8-8"/>
+        <circle cx="26" cy="26" r="1.76" fill="currentColor" stroke="none"/>
+      </svg>
+      <span id="target-info"></span>
+    </div>
+    <div id="drone-marks"></div>
+    <div id="beacon" hidden><i></i><b></b></div>
+    <div id="hit-report" hidden></div>
+  </div>
+  <div id="feedback" hidden></div>
+  <div id="dashboard">
+    <button id="radar" data-act="map" aria-label="打开城市地图" title="地图与快速前往  Tab">
+      <canvas id="mini" width="364" height="364"></canvas>
+      <span class="fold"><svg><use href="#i-map"/></svg><kbd class="desktop">TAB</kbd></span>
+    </button>
+    <div id="switcher" aria-label="交通工具">
+      <button id="rate" data-act="rate" class="rail-only" aria-label="切换巡航倍速" title="切换巡航倍速  X"><svg><use href="#i-speed"/></svg>巡航<b>1×</b><kbd class="desktop">X</kbd></button>
+      <button class="rail-only" data-act="air" title="返回飞行器  1"><svg><use href="#i-ship"/></svg><span>返回飞行器</span><kbd class="desktop">1</kbd></button>
+      <button class="air-only" data-act="rail" title="搭乘环城高铁  2"><svg><use href="#i-train"/></svg><span>搭乘高铁</span><kbd class="desktop">2</kbd></button>
+    </div>
+  </div>
+  <section id="instruments" aria-label="驾驶仪表">
+    <canvas id="dial" width="624" height="531" aria-hidden="true"></canvas>
+    <div class="measure"><strong><span id="zeros">00</span><span id="velocity">0</span></strong><span class="units">KM/H</span></div>
+    <div class="tacho"><i id="power"></i></div>
+    <div id="altitude" class="air-only"><svg id="vertical"><use href="#i-height"/></svg><span>ALT</span><b id="alt">107</b><span>M</span></div>
+    <div id="weapons" class="air-only"><svg><use href="#i-shot"/></svg><b id="shells">06</b><span id="magazine"><i></i><i></i><i></i><i></i><i></i><i></i></span><small id="loading-ammo" hidden></small></div>
+    <div id="next" class="rail-only"><span>下站</span><b id="station">潮汐港站</b><b id="remaining">760 m</b></div>
+  </section>
+  <div id="tips" class="desktop air-only">
+    <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>驾驶</span>
+    <span><kbd>Q</kbd>下降 <kbd>E</kbd>上升</span>
+    <span><kbd>⇧</kbd>加力</span>
+    <span><kbd>空格</kbd>导弹</span>
+    <span>拖动环顾</span>
+  </div>
+  <button id="pulse" data-act="pulse" aria-label="防御脉冲" title="释放近距离防御脉冲  X" hidden>
+    <span><svg><use href="#i-shield"/></svg><strong>防御脉冲</strong><b></b><kbd class="desktop">X</kbd></span><i></i>
+  </button>
+  <button id="stamp" data-act="stamp" hidden>
+    <span id="stamp-scale"><i></i></span><span><svg><use href="#i-stamp"/></svg>盖章<kbd class="desktop">空格</kbd><b></b></span>
+  </button>
+  <div id="touchpilot" class="air-only">
+    <div id="stick" aria-label="方向摇杆">
+      <i class="arrowhead a1"></i><i class="arrowhead a2"></i><i class="arrowhead a3"></i><i class="arrowhead a4"></i>
+      <div id="thumb"></div>
+    </div>
+    <div id="climb">
+      <button data-key="up" aria-label="上升"><svg><use href="#i-up"/></svg><span>上升</span></button>
+      <button data-key="down" aria-label="下降"><svg><use href="#i-down"/></svg><span>下降</span></button>
+    </div>
+    <button id="fire" aria-label="发射导弹" title="轻点发射，拖动瞄准，长按连发"><svg><use href="#i-shot"/></svg><span>发射</span></button>
+    <button id="thrust" data-key="boost" aria-label="加力"><svg><use href="#i-speed"/></svg><span>加力</span></button>
+  </div>
+</main>
+<div id="notice" role="status" aria-live="polite"></div>
+<section id="career" aria-label="挑战与涂装" hidden>
+  <div id="job-panel" class="panel">
+    <div class="paneltop"><span class="eyebrow">AURELIA &nbsp; / &nbsp; CHALLENGES</span><button data-act="close" aria-label="关闭挑战"><svg><use href="#i-close"/></svg></button></div>
+    <div class="titlebar"><h1>城市挑战</h1><b id="job-tally"></b></div>
+    <div id="ongoing" hidden><button data-act="close">继续挑战</button><button data-act="retry">重新开始</button><button data-act="cancel">结束挑战</button></div>
+    <div id="choose-job"></div>
+    <div id="paint-title"><strong>玄燕 07</strong><span id="paint-name"></span></div>
+    <div id="paints" role="group" aria-label="切换机身涂装"></div>
+    <p id="tasks-hint">首次完成任一挑战即可获得对应涂装。开始挑战时城市会重建。</p>
+  </div>
+</section>
+<section id="achieved" hidden aria-label="挑战结算">
+  <div class="panel" id="results">
+    <div class="eyebrow">AURELIA &nbsp; / &nbsp; FINISH</div>
+    <h1 id="result-name"></h1>
+    <div id="medal"></div>
+    <strong id="score"></strong>
+    <p id="results-info"></p>
+    <div id="unlock"></div>
+    <div id="options"><button data-act="retry"><svg><use href="#i-reset"/></svg>再来一次</button><button data-act="jobs">其他挑战</button><button data-act="cancel" class="primary">继续探索</button></div>
+  </div>
+</section>
+<section id="over" aria-label="暂停菜单" hidden>
+  <div class="panel" id="settings">
+    <div class="paneltop"><span class="eyebrow">AURELIA &nbsp; / &nbsp; PAUSE</span><button data-act="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+    <div class="pause-heading">
+      <h1>已暂停</h1>
+      <button data-act="tour" title="开始城市巡游  T"><svg><use href="#i-play"/></svg>城市巡游<kbd class="desktop">T</kbd></button>
+    </div>
+    <div id="shortcuts"></div>
+    <div class="row">
+      <button class="action" data-act="map"><svg><use href="#i-map"/></svg>城市地图</button>
+      <button class="action" data-act="photo"><svg><use href="#i-camera"/></svg>拍照</button>
+      <button class="action" data-act="hide"><svg><use href="#i-hide"/></svg>纯净视野</button>
+    </div>
+    <div class="row">
+      <button class="action" data-act="reset"><svg><use href="#i-reset"/></svg>回到起点</button>
+      <button class="action" data-act="full"><svg><use href="#i-expand"/></svg><span>全屏</span></button>
+      <button class="action" data-act="sky"><svg><use href="#i-sun"/></svg><span>晴昼</span></button>
+    </div>
+    <div class="row">
+      <button class="action" data-act="jobs"><svg><use href="#i-race"/></svg>城市挑战</button>
+      <button class="action" data-act="repair" title="重建城市  Y"><svg><use href="#i-repair"/></svg>重建城市</button>
+      <button class="action lens" data-act="audio" title="切换声音  M"><svg><use href="#i-mute"/></svg><span>声音</span></button>
+    </div>
+    <div class="quality"><span>画质</span><div role="group" aria-label="画质">
+      <button data-quality="eco">流畅</button>
+      <button data-quality="auto" aria-pressed="true">自动</button>
+      <button data-quality="fine">精细</button>
+    </div></div>
+    <button data-act="resume" class="primary"><svg><use href="#i-play"/></svg>继续探索</button>
+  </div>
+</section>
+<section id="chart" hidden aria-label="城市地图">
+  <div class="panel map-panel">
+    <div class="paneltop"><span class="eyebrow">AURELIA &nbsp; / &nbsp; CITY MAP</span><button data-act="close" aria-label="关闭地图"><svg><use href="#i-close"/></svg></button></div>
+    <div id="map-heading">
+      <h1 id="map-title">城市地图</h1>
+      <div id="map-kinds" class="air-only" role="group" aria-label="飞行目的地">
+        <button data-kind="0" aria-pressed="true">全城景观</button>
+        <button data-kind="1" aria-pressed="false">街区地标</button>
+        <button data-kind="2" aria-pressed="false">特别航点</button>
+      </div>
+    </div>
+    <p id="map-descr"></p>
+    <div id="map-container"><canvas id="chart-canvas" width="1240" height="1020"></canvas><div id="destinations"></div></div>
+    <div class="legend"><span><i class="you"></i>当前位置</span><span><i></i>环城高铁</span><span><i class="st"></i>车站</span></div>
+  </div>
+</section>
+<section id="photo" aria-label="拍照模式" hidden>
+  <button class="lens" data-act="close" aria-label="离开拍照"><svg><use href="#i-back"/></svg></button>
+  <button class="lens" data-act="sky" title="切换时段" aria-label="切换时段"><svg><use href="#i-sun"/></svg></button>
+  <button class="lens" data-act="camera" title="切换视角" aria-label="切换视角"><svg><use href="#i-view"/></svg></button>
+  <button class="lens air-only subject" data-act="subject" aria-label="隐藏飞行器" aria-pressed="false" title="隐藏或显示飞行器  J"><svg><use href="#i-ship"/></svg><span>隐藏飞行器</span></button>
+  <button id="shutter" data-act="save" aria-label="保存照片"><svg><use href="#i-camera"/></svg><span>保存照片</span></button>
+  <p>拖动环顾 · 缩放取景</p>
+</section>
+<section id="journey" aria-label="城市巡游" hidden>
+  <div class="tour-head">
+    <div class="tour-index"><span>城市巡游</span><span id="tour-no"></span></div>
+    <div id="tour-title"></div>
+  </div>
+  <div class="tour-tools">
+    <button class="lens" data-act="audio" aria-label="开启声音" title="开启声音  M"><svg><use href="#i-mute"/></svg></button>
+    <button class="lens" data-act="tour" aria-label="结束巡游并返回原处" title="结束巡游并返回原处  Esc"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="tour-foot">
+    <div id="tour-line" aria-hidden="true"></div>
+    <div class="tour-nav">
+      <button class="lens" data-act="prior" aria-label="上一景" title="上一景  ←"><svg><use href="#i-next"/></svg></button>
+      <button data-act="take" aria-label="接管飞行" title="从此处继续  Space">
+        <svg><use href="#i-ship"/></svg><span>接管飞行</span>
+      </button>
+      <button class="lens" data-act="skip" aria-label="下一景" title="下一景  →"><svg><use href="#i-next"/></svg></button>
+    </div>
+  </div>
+</section>
+<div id="flash"></div>
+<section id="loading" role="status">
+  <svg class="brandmark"><use href="#i-emblem"/></svg>
+  <h1>弦月湾</h1><div class="loading-en">AURELIA</div>
+  <div class="meter"><i id="fill"></i></div><p id="status">正在升起天幕</p>
+</section>
+<noscript>请在支持 WebGL 2 的浏览器中允许 JavaScript。</noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
